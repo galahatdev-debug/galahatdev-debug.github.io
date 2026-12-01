@@ -42,9 +42,25 @@
         }
     </script>
     <style>
+        html {
+            background-color: #09090b;
+            overflow-x: clip;
+        }
         .bg-grid {
             background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
             background-size: 28px 28px;
+        }
+        .bg-fixed-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            height: 100lvh;
+            min-height: calc(100vh + 180px);
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
         }
         .filter-btn.active {
             background: rgba(34, 211, 238, 0.14);
@@ -53,10 +69,10 @@
         }
     </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-clip">
 
     <!-- Dynamic Animated Background Layer -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="bg-fixed-layer pointer-events-none z-0 overflow-hidden">
         <div class="absolute inset-0 bg-grid opacity-60"></div>
         <div class="absolute -top-40 -left-20 w-[550px] h-[550px] bg-gradient-to-br from-cyan-500/20 via-teal-500/10 to-transparent rounded-full blur-[110px] animate-aurora-spin"></div>
         <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-indigo-500/15 via-teal-400/15 to-transparent rounded-full blur-[130px] animate-aurora-reverse"></div>
@@ -258,12 +274,12 @@
 
                     <!-- App Icon & Title -->
                     <div class="flex items-center space-x-4 mb-4">
-                        <a href="free-pro-sms/index.html"
+                        <a href="qr-sms-forwarder/index.html"
                            class="relative block shrink-0 group-hover:scale-105 transition-transform duration-300"
                            title="Explore QR SMS Forwarder: Easy Sync">
                             <div class="absolute -inset-1.5 bg-gradient-to-tr from-blue-600 via-sky-400 to-cyan-300 rounded-2xl blur-md opacity-30 group-hover:opacity-85 transition duration-300"></div>
                             <div class="relative w-14 h-14 rounded-2xl bg-zinc-800 border border-zinc-700/60 flex items-center justify-center overflow-hidden shadow-md">
-                                <img src="assets/images/free-pro-sms/icon.svg"
+                                <img src="assets/images/qr-sms-forwarder/icon.svg"
                                      alt="QR SMS Forwarder: Easy Sync App Icon"
                                      onerror="this.src='https://placehold.co/128x128/0d192b/64b5f6?text=SMS'"
                                      class="w-full h-full object-cover rounded-2xl">
@@ -293,7 +309,7 @@
                 <!-- Card Footer Actions -->
                 <div class="relative z-10 pt-4 border-t border-zinc-800/70 space-y-2.5 mt-auto">
                     <div class="grid grid-cols-2 gap-2.5">
-                        <a href="free-pro-sms/index.html"
+                        <a href="qr-sms-forwarder/index.html"
                            class="inline-flex items-center justify-center space-x-1.5 px-3 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-xs font-semibold text-sky-300 border border-sky-500/35 transition-all">
                             <span>Overview</span>
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -309,9 +325,9 @@
                     </div>
 
                     <div class="flex items-center justify-center space-x-3 pt-1 text-[11px] text-zinc-500">
-                        <a href="free-pro-sms/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition-colors">Privacy Policy</a>
+                        <a href="qr-sms-forwarder/privacy-policy.html" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition-colors">Privacy Policy</a>
                         <span class="text-zinc-700">•</span>
-                        <a href="free-pro-sms/terms-of-service.html" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition-colors">Terms of Use</a>
+                        <a href="qr-sms-forwarder/terms-of-service.html" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300 transition-colors">Terms of Use</a>
                     </div>
                 </div>
             </article>
@@ -439,9 +455,14 @@
         let particles = [];
         let mouse = { x: null, y: null, radius: 140 };
 
+        let lastCanvasWidth = 0;
         function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            const w = window.innerWidth;
+            const h = Math.max(window.innerHeight + 180, window.screen ? window.screen.height : 0);
+            if (w === lastCanvasWidth && canvas.height >= window.innerHeight) return;
+            lastCanvasWidth = w;
+            canvas.width = w;
+            canvas.height = h;
             initParticles();
         }
 

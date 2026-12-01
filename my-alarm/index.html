@@ -111,12 +111,28 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #3f3f46;
         }
+        html {
+            background-color: #09090b;
+            overflow-x: clip;
+        }
+        .bg-fixed-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            height: 100lvh;
+            min-height: calc(100vh + 180px);
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+        }
     </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-clip">
 
     <!-- Dynamic Animated Background Layer -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="bg-fixed-layer pointer-events-none z-0 overflow-hidden">
         <div class="absolute inset-0 bg-grid opacity-60"></div>
         <div class="absolute -top-40 -left-20 w-[550px] h-[550px] bg-gradient-to-br from-cyan-500/20 via-teal-500/10 to-transparent rounded-full blur-[110px] animate-aurora-spin"></div>
         <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-indigo-500/15 via-teal-400/15 to-transparent rounded-full blur-[130px] animate-aurora-reverse"></div>
@@ -931,9 +947,14 @@
         let particles = [];
         let mouse = { x: null, y: null, radius: 140 };
 
+        let lastCanvasWidth = 0;
         function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+            const w = window.innerWidth;
+            const h = Math.max(window.innerHeight + 180, window.screen ? window.screen.height : 0);
+            if (w === lastCanvasWidth && canvas.height >= window.innerHeight) return;
+            lastCanvasWidth = w;
+            canvas.width = w;
+            canvas.height = h;
             initParticles();
         }
 

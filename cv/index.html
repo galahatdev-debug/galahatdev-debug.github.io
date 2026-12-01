@@ -44,10 +44,29 @@
         }
     </script>
     <style>
+        html {
+            background-color: #09090b;
+            overflow-x: clip;
+        }
+
         /* Subtle depth grid */
         .bg-grid {
             background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
             background-size: 28px 28px;
+        }
+
+        /* Mobile-safe fixed background layer (prevents bottom black bar while browser address bar hides on scroll) */
+        .bg-fixed-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            height: 100lvh;
+            min-height: calc(100vh + 180px);
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
         }
 
         /* =========================================================
@@ -162,7 +181,7 @@
         }
     </style>
 </head>
-<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col relative overflow-x-hidden transition-all duration-300">
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col relative overflow-x-clip">
 
     <!-- Language Selection Modal (Her zaman açılır) -->
     <div id="lang-modal" class="fixed inset-0 z-[150] flex items-center justify-center bg-zinc-950/90 backdrop-blur-md transition-opacity duration-500">
@@ -178,7 +197,7 @@
     </div>
 
     <!-- Dinamik & Hareketli Arka Plan Katmanı -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden print:hidden">
+    <div class="bg-fixed-layer pointer-events-none z-0 overflow-hidden print:hidden">
         <div class="absolute inset-0 bg-grid opacity-60"></div>
         <div class="absolute -top-40 -start-20 w-[550px] h-[550px] bg-gradient-to-br from-cyan-500/20 via-teal-500/10 to-transparent rounded-full blur-[110px] animate-aurora-spin"></div>
         <div class="absolute top-1/3 -end-32 w-[600px] h-[600px] bg-gradient-to-bl from-indigo-500/15 via-teal-400/15 to-transparent rounded-full blur-[130px] animate-aurora-reverse"></div>
@@ -912,9 +931,14 @@
             let particles = [];
             let mouse = { x: null, y: null, radius: 140 };
 
+            let lastCanvasWidth = 0;
             function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
+                const w = window.innerWidth;
+                const h = Math.max(window.innerHeight + 180, window.screen ? window.screen.height : 0);
+                if (w === lastCanvasWidth && canvas.height >= window.innerHeight) return;
+                lastCanvasWidth = w;
+                canvas.width = w;
+                canvas.height = h;
                 initParticles();
             }
 
