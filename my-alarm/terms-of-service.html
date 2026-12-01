@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service &amp; License Agreement — My Alarm: Alarm Clock &amp; Task</title>
+    <!-- Favicon & Touch Icon -->
+    <link rel="icon" type="image/png" href="../assets/images/brand/galahat-logo.png">
+    <link rel="apple-touch-icon" href="../assets/images/brand/galahat-logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        brand: ['"Syncopate"', 'sans-serif'],
+                    },
+                    animation: {
+                        'aurora-spin': 'aurora 18s linear infinite',
+                        'aurora-reverse': 'auroraRev 22s linear infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%': { transform: 'rotate(0deg) scale(1) translateY(0px)' },
+                            '50%': { transform: 'rotate(180deg) scale(1.15) translateY(-30px)' },
+                            '100%': { transform: 'rotate(360deg) scale(1) translateY(0px)' }
+                        },
+                        auroraRev: {
+                            '0%': { transform: 'rotate(360deg) scale(1.1) translateY(0px)' },
+                            '50%': { transform: 'rotate(180deg) scale(0.9) translateY(40px)' },
+                            '100%': { transform: 'rotate(0deg) scale(1.1) translateY(0px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            background-color: #09090b;
+            overflow-x: clip;
+        }
+        .bg-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+        .bg-fixed-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            height: 100lvh;
+            min-height: calc(100vh + 180px);
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-clip">
+
+    <!-- Dynamic Interactive Background Layer -->
+    <div class="bg-fixed-layer pointer-events-none z-0 overflow-hidden">
+        <div class="absolute inset-0 bg-grid opacity-60"></div>
+        <div class="absolute -top-40 -left-20 w-[550px] h-[550px] bg-gradient-to-br from-cyan-500/20 via-teal-500/10 to-transparent rounded-full blur-[110px] animate-aurora-spin"></div>
+        <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-indigo-500/15 via-teal-400/15 to-transparent rounded-full blur-[130px] animate-aurora-reverse"></div>
+        <div class="absolute -bottom-32 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-600/15 via-emerald-500/10 to-transparent rounded-full blur-[120px] animate-aurora-spin"></div>
+        <canvas id="bg-canvas" class="absolute inset-0 w-full h-full opacity-65"></canvas>
+    </div>
+
+    <!-- Header / Brand & Navigation -->
+    <header class="w-full max-w-4xl mx-auto px-6 py-10 flex items-center justify-between relative z-10">
+        <a href="../index.html"
+           class="flex items-center space-x-4 group cursor-pointer"
+           title="Galahat Dev Portfolio">
+            <div class="w-12 h-12 rounded-2xl overflow-hidden shadow-lg shadow-cyan-950/40 group-hover:scale-105 group-hover:border-cyan-500/40 transition-all duration-300 border border-zinc-800/80 bg-zinc-900/80 backdrop-blur-md p-1">
+                <img src="../assets/images/brand/galahat-logo.png"
+                     alt="Galahat Dev Logo"
+                     class="w-full h-full object-contain rounded-xl">
+            </div>
+            <div class="flex items-baseline space-x-1.5">
+                <span class="font-brand font-normal text-lg sm:text-xl tracking-[0.22em] text-zinc-100 group-hover:text-cyan-300 transition-colors uppercase">
+                    Galahat
+                </span>
+                <span class="font-brand font-bold text-xs sm:text-sm tracking-[0.18em] text-zinc-400 group-hover:text-cyan-400 transition-colors uppercase">
+                    Dev
+                </span>
+            </div>
+        </a>
+
+        <div class="flex items-center space-x-2">
+            <a href="privacy-policy.html" class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-semibold text-zinc-400 hover:text-cyan-300 transition-colors bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <span>Privacy Policy</span>
+            </a>
+            <a href="index.html" class="inline-flex items-center space-x-1.5 text-xs font-semibold text-zinc-400 hover:text-cyan-300 transition-colors bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <span>Overview</span>
+            </a>
+            <a href="../index.html" class="inline-flex items-center space-x-2 text-xs font-semibold text-zinc-400 hover:text-cyan-300 transition-colors group bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                <span>Home</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-4xl mx-auto px-6 py-6 flex-grow relative z-10">
+
+        <!-- App Identity Card & Header -->
+        <div class="mb-10 border-b border-zinc-900 pb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6">
+                <!-- App Info -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative w-16 h-16 rounded-2xl bg-zinc-800 border border-zinc-700/60 flex items-center justify-center overflow-hidden shadow-md flex-shrink-0">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-teal-500 via-cyan-400 to-amber-200 rounded-2xl blur-sm opacity-40"></div>
+                        <img src="../assets/images/my-alarm/icon.png" alt="My Alarm App Icon" class="relative w-full h-full object-cover rounded-2xl">
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 mb-1 backdrop-blur-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span>Legal Agreement</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-100">
+                            My Alarm: Alarm Clock &amp; Task
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Google Play Link -->
+                <a href="https://play.google.com/store/apps/details?id=com.galahatdev.myalarm"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center space-x-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800 hover:border-cyan-500/30 px-4 py-2.5 rounded-xl transition-all self-start sm:self-auto shadow-sm backdrop-blur-md">
+                    <span>View on Google Play</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2 bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500 bg-clip-text text-transparent">
+                Comprehensive End User License Agreement &amp; Terms of Service
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-500 font-mono">
+                Last Updated and Effective Date: <span class="text-cyan-400/80">December 1, 2026</span> &nbsp;|&nbsp; Version 2.0
+            </p>
+        </div>
+
+        <!-- Document Body Card -->
+        <article class="bg-zinc-900/40 backdrop-blur-md border border-zinc-800/80 rounded-3xl p-6 sm:p-10 space-y-10 text-zinc-300 leading-relaxed text-sm sm:text-base font-light shadow-2xl shadow-cyan-950/20">
+
+            <!-- Introduction Section -->
+            <section class="border-b border-zinc-800/60 pb-8">
+                <p class="text-zinc-300 leading-relaxed text-justify">
+                    This Comprehensive End User License Agreement and Terms of Service ("Agreement") constitutes a legally binding contract between every individual ("User") who downloads, installs, accesses, or operates the mobile application <span class="text-cyan-300 font-medium">My Alarm: Alarm Clock &amp; Task</span> (published locally as <span class="text-cyan-300 font-medium">Alarmım</span>, package identifier <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">com.galahatdev.myalarm</code>, collectively the "Application"), exclusively owned by independent software developer <span class="text-cyan-300 font-medium">GalahatDev</span> ("Developer"). By downloading, installing, or utilizing any of its 16 awakening missions, AI vision modules, pose-tracking exercises, or alarm features, you unconditionally agree to all terms, safety disclaimers, and liability limitations below. If you do not agree, immediately uninstall the Application and cancel any active subscriptions.
+                </p>
+            </section>
+
+            <!-- Section 1 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">1.</span>
+                    <span>Modifications to Agreement, Legal Scope &amp; Global Localization</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">1.1. Unilateral Amendment Rights:</strong> GalahatDev reserves the exclusive right to amend, expand, or republish this Agreement at any time to reflect legal updates, Google Play policy changes, or new capabilities (such as AI and camera-vision tasks). Revisions take immediate effect upon publication; continued use constitutes unconditional acceptance.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">1.2. Global Localization:</strong> Regardless of the translated interface language or regional app title, the original legal intent and enforceability of this Agreement apply uniformly worldwide.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">2.</span>
+                    <span>Permissions, Hardware Requirements &amp; Device Administrator Commitment</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">2.1. Voluntary Technical Permissions:</strong> The User acknowledges voluntarily granting <span class="text-indigo-300 font-medium">Notifications, Exact Alarms, Full-Screen Intents, Display Over Other Apps, Battery Optimization Exemption, Camera, NFC, and Physical Activity</span> permissions as needed for selected missions. GalahatDev bears zero liability for malfunctions caused by revoked permissions, missing hardware (e.g., lack of NFC or gyroscope), or manufacturer power restrictions.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">2.2. Optional Advanced App Protection (Device Administrator):</strong> The optional <span class="text-teal-300 font-medium">Device Administrator</span> feature helps heavy sleepers avoid instinctively force-stopping or uninstalling the Application while an alarm rings. You acknowledge enabling it voluntarily and understand that uninstalling or updating the Application while protection is active requires disabling Device Admin first inside Application Settings or Android System Settings.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Physical Exercise & Safety Disclaimer (HIGHLIGHTED ROSE) -->
+            <section class="space-y-4">
+                <div class="p-5 rounded-2xl bg-rose-500/10 border border-rose-500/35 space-y-1.5">
+                    <h2 class="text-sm sm:text-base font-bold text-rose-300 tracking-wide uppercase flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <span>3. Physical Exercise Missions (Squats, Push-ups, Sit-ups, Walking, Shake) — Health &amp; Safety Disclaimer</span>
+                    </h2>
+                    <p class="text-rose-200/80 text-xs font-mono">
+                        PERFORM PHYSICAL WAKE-UP CHALLENGES STRICTLY AT YOUR OWN RISK AND WITHIN YOUR MEDICAL &amp; PHYSICAL LIMITS:
+                    </p>
+                </div>
+
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-rose-500/25 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-rose-300">3.1. Not Medical or Fitness Advice:</strong> My Alarm is a general-purpose alarm utility—not a medical device, physical therapist, or certified personal trainer. Performing bodyweight exercises (<span class="text-zinc-100 font-medium">Squats, Push-ups, Sit-ups</span>), vigorous phone shaking, or walking around your home immediately upon waking while drowsy carries inherent risks of dizziness, orthostatic hypotension, muscle strain, joint injury, slipping, or falling. Consult a qualified physician before selecting physical missions if you have cardiovascular, musculoskeletal, respiratory, neurological, balance, or pregnancy-related conditions.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-rose-500/25 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-rose-300">3.2. Safe Environment &amp; Device Handling Responsibility:</strong> You are solely responsible for clearing your floor space of obstacles, turning on adequate lighting before moving around your home (including during Find Object, Barcode, or NFC missions), and placing your mobile phone securely where it cannot be stepped on, dropped, thrown, or crushed during exercise or shaking. <span class="text-rose-300 font-medium">GalahatDev disclaims 100% of liability for any bodily injury, fall, health event, or cracked/damaged device or household property occurring during any mission.</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: On-Device AI Vision Model (~2.59 GB), Data Fees & AI Accuracy (HIGHLIGHTED CYAN) -->
+            <section class="space-y-4">
+                <div class="p-5 rounded-2xl bg-cyan-500/10 border border-cyan-500/35 space-y-1.5">
+                    <h2 class="text-sm sm:text-base font-bold text-cyan-300 tracking-wide uppercase flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span>4. On-Device AI Vision Model (~2.59 GB Download), Data Fees, AI Accuracy &amp; Model Licenses</span>
+                    </h2>
+                    <p class="text-cyan-200/80 text-xs font-mono">
+                        IMPORTANT TERMS GOVERNING THE "FIND OBJECT" VISION AI AND LIVE POSE-TRACKING ENGINES:
+                    </p>
+                </div>
+
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/25 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.1. Large External Download (~2.59 GB) &amp; Mobile Carrier Charges:</strong> Activating the optional <span class="text-zinc-100 font-medium">Find Object</span> mission requires downloading an external ~2.59 GB AI model file (<code class="text-xs text-teal-300 font-mono">gemma-4-E2B-it.litertlm</code>) hosted on third-party infrastructure (<span class="text-indigo-300 font-medium">Hugging Face</span>). Downloading large files over cellular networks can incur substantial mobile data overage fees. <span class="text-teal-300 font-medium">Wi-Fi is strongly recommended.</span> You assume 100% sole responsibility for mobile carrier data charges, local device storage usage, battery consumption, and thermal load during model download and GPU/CPU inference.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/25 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.2. AI &amp; Pose Estimation Infallibility Disclaimer:</strong> Probabilistic on-device AI object verification (Gemma 4 E2B) and real-time skeletal pose detection (MediaPipe Pose Landmarker) depend heavily on ambient lighting, camera focus, camera angle, framing distance, background clutter, clothing contrast, and device RAM/GPU performance. False negatives (failing to recognize a valid object or rep), false positives, slow inference, or initialization errors on lower-RAM hardware are inherent limitations of edge AI. You are responsible for ensuring that objects enabled in your Find Object checklist genuinely exist in your home and for testing AI/Pose missions in advance via the in-app "Try It" feature.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/25 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.3. Third-Party Hosting &amp; Open-Model Terms:</strong> Because the external AI model file is hosted by Hugging Face and utilizes Google's Gemma 4 / LiteRT-LM and MediaPipe open technologies, GalahatDev cannot guarantee perpetual third-party CDN availability or download speeds. Your use of the downloaded Gemma model weights is additionally subject to the official <span class="text-indigo-300 font-medium">Google Gemma Terms of Use</span>.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">5.</span>
+                    <span>Financial Provisions, Subscriptions, Free Trials &amp; Refund Policy</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">5.1. Free Access &amp; Optional Premium Tiers:</strong> All 16 wake-up missions are accessible for free in the ad-supported version. Optional ad-free access and gallery customization are available via an occasional 7-Day Free Trial, recurring <span class="text-zinc-200">1-Month</span> or <span class="text-zinc-200">1-Year</span> subscriptions, or a one-time <span class="text-teal-300 font-medium">Lifetime Premium</span> purchase. Pricing and package contents may be updated prospectively by GalahatDev.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">5.2. Auto-Renewal &amp; Cancellation:</strong> Recurring subscriptions renew automatically unless canceled at least 24 hours before the end of the active billing period via <span class="text-zinc-200">Google Play Store &rarr; Payments &amp; Subscriptions</span>. Uninstalling the Application does <span class="text-rose-400 font-medium">NOT</span> cancel active subscriptions.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">5.3. Google Play Refund Boundaries:</strong> All billing, invoicing, and refunds are governed exclusively by <span class="text-indigo-300 font-medium">Google Play Store Refund Policies</span>. GalahatDev does not collect direct payments and cannot issue off-platform reimbursements.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Absolute Limitation of Liability -->
+            <section class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 mb-2">
+                    <h2 class="text-sm sm:text-base font-bold text-amber-300 tracking-wide uppercase flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <span>6. ABSOLUTE LIMITATION OF LIABILITY &amp; "AS-IS" DISCLAIMER</span>
+                    </h2>
+                    <p class="text-amber-200/80 text-xs mt-1 font-mono">
+                        THIS SECTION IS A FUNDAMENTAL LEGAL CONDITION OF USING THE APPLICATION:
+                    </p>
+                </div>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">6.1. Mobile Platform, Hardware &amp; AI Limitations:</strong> Despite rigorous engineering, conditions outside GalahatDev's control—including battery depletion, OS crashes, manufacturer task killers, muted audio/Do Not Disturb overrides, hardware defects, revoked permissions, corrupted/unavailable AI model files, low-light camera failures, or inaccurate AI/pose recognition—may cause missed, delayed, or unverified alarms.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed text-justify">
+                            <strong class="text-cyan-300">6.2. Complete Disclaimer of Damages:</strong> The Application is provided strictly <span class="text-indigo-300 font-mono">"AS-IS"</span> and <span class="text-indigo-300 font-mono">"AS-AVAILABLE"</span> without warranties of any kind. To the maximum extent permitted by applicable law, <span class="text-rose-300 font-medium">GALAHATDEV SHALL UNDER NO CIRCUMSTANCES BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, CONSEQUENTIAL, SPECIAL, MORAL, OR PUNITIVE DAMAGES</span>—including arriving late to work, missing academic or state exams, missing flights/trains, lost income, physical injury during exercise tasks, dropped/damaged devices, mobile data charges from AI model downloads, or inability to silence an alarm due to AI/sensor mismatch. Always maintain a redundant physical backup alarm for mission-critical events.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Indemnification -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">7.</span>
+                    <span>User Indemnification &amp; Hold Harmless Obligation</span>
+                </h2>
+                <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                    <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed text-justify">
+                        You agree to defend, indemnify, and hold harmless <span class="text-cyan-300 font-medium">GalahatDev</span> from and against any and all third-party claims, damages, losses, regulatory fines, liabilities, and legal/attorney fees arising from (i) your breach of this Agreement, (ii) any physical injury or property damage sustained during exercise or camera missions, (iii) photographing unauthorized private spaces or individuals without consent during camera missions, or (iv) unauthorized tampering or reverse engineering of the Application.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 8: Intellectual Property -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">8.</span>
+                    <span>Intellectual Property, Anti-Tampering &amp; Prohibited Conduct</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">8.1. Ownership:</strong> All source code, UI designs, mission mechanics, graphics, icons, custom sound logic, and branding belong exclusively to GalahatDev (excluding third-party open-source SDKs and open AI model weights governed by their respective licenses).
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">8.2. Anti-Tampering &amp; Integrity Enforcement:</strong> You may not reverse engineer, decompile, clone, repackage, patch, bypass ad/premium billing checks, or tamper with Google Play Integrity checks. Verified violations terminate your license immediately without refund and may result in civil or criminal legal action.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 9: Termination & Jurisdiction -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">9.</span>
+                    <span>Termination, Severability, Governing Law &amp; Exclusive Jurisdiction</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">9.1. Term, Termination &amp; Severability:</strong> This Agreement remains effective while the Application is installed or used. If any provision is held invalid or unenforceable by a competent court, the remaining provisions stay in full force and effect.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">9.2. Governing Law &amp; Competent Courts:</strong> The laws of the <span class="text-zinc-100 font-medium">Republic of Turkey</span> govern this Agreement. The Courts and Enforcement Directorates of <span class="text-zinc-100 font-medium">Bartın, Turkey</span> hold exclusive jurisdiction over any dispute arising out of or relating to the Application.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors space-y-3">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">9.3. Official Legal Contact:</strong> All legal notices, policy questions, or technical inquiries may be directed to:
+                        </p>
+                        <div class="pt-1">
+                            <a href="mailto:msultan@galahat.com" class="inline-flex items-center space-x-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                <span>msultan@galahat.com</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Closing Undertaking Note -->
+            <div class="pt-6 border-t border-zinc-800/60 text-center text-xs text-zinc-400 font-mono tracking-wide">
+                By continuing to use My Alarm: Alarm Clock &amp; Task, you accept this Agreement and our Privacy Policy in full.
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto px-6 py-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 mt-12 relative z-10">
+        <p>&copy; 2026 Galahat Dev. All rights reserved.</p>
+
+        <div class="flex items-center space-x-6 mt-4 sm:mt-0">
+            <a id="gp-link"
+               href="https://play.google.com/store/apps/developer?id=Galahat+Dev"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="hover:text-zinc-300 transition-all duration-500 whitespace-nowrap">
+                Google Play
+            </a>
+
+            <div id="contact-wrapper" class="relative overflow-hidden h-5 w-16 transition-all duration-500 ease-out flex items-center justify-end">
+                <button onclick="revealEmail()" id="contact-btn" class="hover:text-zinc-300 transition-all duration-300 text-right whitespace-nowrap cursor-pointer">
+                    Contact
+                </button>
+                <a href="mailto:msultan@galahat.com" id="email-text" class="hover:text-cyan-400 transition-all duration-500 absolute right-0 opacity-0 translate-y-3 pointer-events-none whitespace-nowrap">
+                    msultan@galahat.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        let lastCanvasWidth = 0;
+        function resizeCanvas() {
+            const w = window.innerWidth;
+            const h = Math.max(window.innerHeight + 180, window.screen ? window.screen.height : 0);
+            if (w === lastCanvasWidth && canvas.height >= window.innerHeight) return;
+            lastCanvasWidth = w;
+            canvas.width = w;
+            canvas.height = h;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.6 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.speedY = (Math.random() - 0.5) * 0.45;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                if (mouse.x !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        let force = (mouse.radius - distance) / mouse.radius;
+                        this.x -= (dx / distance) * force * 1.5;
+                        this.y -= (dy / distance) * force * 1.5;
+                    }
+                }
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(45, 212, 191, 0.45)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.floor((canvas.width * canvas.height) / 14000);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 115) {
+                        let opacity = 1 - (distance / 115);
+                        ctx.strokeStyle = `rgba(20, 184, 166, ${opacity * 0.18})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        animate();
+
+        function revealEmail() {
+            const btn = document.getElementById('contact-btn');
+            const email = document.getElementById('email-text');
+            const wrapper = document.getElementById('contact-wrapper');
+            const gpLink = document.getElementById('gp-link');
+
+            gpLink.classList.add('-translate-x-3');
+            wrapper.classList.remove('w-16');
+            wrapper.classList.add('w-44');
+            btn.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+
+            setTimeout(() => {
+                email.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+                email.classList.add('opacity-100', 'translate-y-0');
+            }, 80);
+        }
+    </script>
+
+</body>
+</html>
