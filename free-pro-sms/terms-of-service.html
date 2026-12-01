@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End User License Agreement &amp; Terms of Service — QR SMS Forwarder: Easy Sync</title>
+    <!-- Favicon & Touch Icon -->
+    <link rel="icon" type="image/png" href="../assets/images/brand/galahat-logo.png">
+    <link rel="apple-touch-icon" href="../assets/images/brand/galahat-logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        brand: ['"Syncopate"', 'sans-serif'],
+                    },
+                    animation: {
+                        'aurora-spin': 'aurora 18s linear infinite',
+                        'aurora-reverse': 'auroraRev 22s linear infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%': { transform: 'rotate(0deg) scale(1) translateY(0px)' },
+                            '50%': { transform: 'rotate(180deg) scale(1.15) translateY(-30px)' },
+                            '100%': { transform: 'rotate(360deg) scale(1) translateY(0px)' }
+                        },
+                        auroraRev: {
+                            '0%': { transform: 'rotate(360deg) scale(1.1) translateY(0px)' },
+                            '50%': { transform: 'rotate(180deg) scale(0.9) translateY(40px)' },
+                            '100%': { transform: 'rotate(0deg) scale(1.1) translateY(0px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-sky-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- Dynamic Background Layer -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute inset-0 bg-grid opacity-60"></div>
+        <div class="absolute -top-40 -left-20 w-[550px] h-[550px] bg-gradient-to-br from-sky-500/20 via-blue-500/10 to-transparent rounded-full blur-[110px] animate-aurora-spin"></div>
+        <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-indigo-500/15 via-sky-400/15 to-transparent rounded-full blur-[130px] animate-aurora-reverse"></div>
+        <div class="absolute -bottom-32 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-600/15 via-blue-500/10 to-transparent rounded-full blur-[120px] animate-aurora-spin"></div>
+        <canvas id="bg-canvas" class="absolute inset-0 w-full h-full opacity-65"></canvas>
+    </div>
+
+    <!-- Header / Brand & Navigation -->
+    <header class="w-full max-w-4xl mx-auto px-6 py-10 flex items-center justify-between relative z-10">
+        <a href="../index.html"
+           class="flex items-center space-x-4 group cursor-pointer"
+           title="Galahat Dev Portfolio">
+            <div class="w-12 h-12 rounded-2xl overflow-hidden shadow-lg shadow-sky-950/40 group-hover:scale-105 group-hover:border-sky-500/40 transition-all duration-300 border border-zinc-800/80 bg-zinc-900/80 backdrop-blur-md p-1">
+                <img src="../assets/images/brand/galahat-logo.png"
+                     alt="Galahat Dev Logo"
+                     class="w-full h-full object-contain rounded-xl">
+            </div>
+            <div class="flex items-baseline space-x-1.5">
+                <span class="font-brand font-normal text-lg sm:text-xl tracking-[0.22em] text-zinc-100 group-hover:text-sky-300 transition-colors uppercase">
+                    Galahat
+                </span>
+                <span class="font-brand font-bold text-xs sm:text-sm tracking-[0.18em] text-zinc-400 group-hover:text-sky-400 transition-colors uppercase">
+                    Dev
+                </span>
+            </div>
+        </a>
+
+        <div class="flex items-center space-x-2">
+            <a href="privacy-policy.html" class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-semibold text-zinc-400 hover:text-sky-300 transition-colors bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <span>Privacy Policy</span>
+            </a>
+            <a href="index.html" class="inline-flex items-center space-x-1.5 text-xs font-semibold text-zinc-400 hover:text-sky-300 transition-colors bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <span>App Overview</span>
+            </a>
+            <a href="../index.html" class="inline-flex items-center space-x-2 text-xs font-semibold text-zinc-400 hover:text-sky-300 transition-colors group bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                <span>Home</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-4xl mx-auto px-6 py-6 flex-grow relative z-10">
+
+        <!-- App Identity Card & Header -->
+        <div class="mb-10 border-b border-zinc-900 pb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6">
+                <div class="flex items-center space-x-4">
+                    <div class="relative w-16 h-16 rounded-2xl bg-zinc-800 border border-zinc-700/60 flex items-center justify-center overflow-hidden shadow-md flex-shrink-0">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-blue-600 via-sky-400 to-cyan-300 rounded-2xl blur-sm opacity-40"></div>
+                        <img src="../assets/images/free-pro-sms/icon.svg" alt="QR SMS Forwarder: Easy Sync App Icon" class="relative w-full h-full object-cover rounded-2xl">
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/10 text-sky-300 border border-sky-500/20 mb-1 backdrop-blur-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse"></span>
+                            <span>Comprehensive Binding Legal Agreement</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-100">
+                            QR SMS Forwarder: Easy Sync
+                        </h2>
+                    </div>
+                </div>
+
+                <span class="inline-flex items-center space-x-2 text-xs font-semibold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-4 py-2.5 rounded-xl self-start sm:self-auto shadow-sm backdrop-blur-md">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span>Coming Soon on Google Play</span>
+                </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2 bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500 bg-clip-text text-transparent">
+                End User License Agreement &amp; Terms of Service
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-500 font-mono">
+                Last Updated and Effective Date: <span class="text-sky-400/80">December 1, 2026</span> &nbsp;|&nbsp; Version <span class="text-zinc-400">2.0 (Comprehensive)</span>
+            </p>
+        </div>
+
+        <!-- Document Body Card -->
+        <article class="bg-zinc-900/40 backdrop-blur-md border border-zinc-800/80 rounded-3xl p-6 sm:p-10 space-y-10 text-zinc-300 leading-relaxed text-sm sm:text-base font-light shadow-2xl shadow-sky-950/20">
+
+            <!-- Preamble -->
+            <section class="border-b border-zinc-800/60 pb-8 space-y-4">
+                <p class="text-zinc-300 leading-relaxed text-justify">
+                    This Comprehensive End User License Agreement and Terms of Service ("Agreement") constitutes a legally binding contract between every individual or entity ("User") who downloads, installs, pairs devices with, accesses, or operates the mobile application <span class="text-sky-300 font-medium">QR SMS Forwarder: Easy Sync</span> (also referred to as <span class="text-sky-300 font-medium">Free Pro</span>, including all localized releases and updates, collectively the "Application"), engineered and owned exclusively by independent developer <span class="text-sky-300 font-medium">GalahatDev</span> ("Developer"). By installing, launching, authenticating, pairing, or utilizing any feature of the Application, you irrevocably declare that you have read, understood, and unconditionally accepted all terms, prohibitions, security warranties, liability exclusions, and indemnification obligations contained herein, alongside our <a href="privacy-policy.html" class="text-sky-400 hover:text-sky-300 underline underline-offset-2">Privacy Policy</a>. If you do not agree with any single provision, or lack legal capacity to bind yourself to these terms, you must immediately uninstall the Application from all devices and cease all use.
+                </p>
+            </section>
+
+            <!-- Section 1: Strict Anti-Surveillance & Neutral Tool Clause -->
+            <section class="space-y-4">
+                <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 mb-2">
+                    <h2 class="text-sm sm:text-base font-bold text-rose-300 tracking-wide uppercase flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <span>1. Lawful Personal Use Mandate, Prohibition of Misuse &amp; Neutral Utility Disclaimer</span>
+                    </h2>
+                    <p class="text-rose-200/80 text-xs mt-1 font-mono">
+                        CRITICAL LEGAL NOTICE REGARDING SMS, NOTIFICATION, AND CALL FORWARDING MISUSE:
+                    </p>
+                </div>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 1.1. Strictly Authorized Devices Only:</strong> QR SMS Forwarder: Easy Sync is engineered and licensed solely as a legitimate personal productivity utility allowing Users to synchronize SMS messages, app notifications, and call alerts between devices that they <span class="text-zinc-100 font-medium">personally own</span>, or devices over which they possess explicit, informed, verifiable, and revocable consent from the lawful device owner (such as managing a personal secondary SIM phone, work phone, or travel device).
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 1.2. Absolute Prohibition of Covert Surveillance, Stalkerware &amp; Fraud:</strong> Any deployment of the Application on a device belonging to another person without their full, active, and informed knowledge and consent—including covert monitoring of spouses, partners, family members, employees, or third parties, unauthorized interception of private messages or banking/2FA OTP codes, identity theft, financial fraud, stalking, harassment, or illegal wiretapping/eavesdropping (including violations of Turkish Penal Code Articles 132–136, GDPR, KVKK, US ECPA/CFAA, or equivalent local/international laws)—is <span class="text-rose-300 font-medium">STRICTLY PROHIBITED</span>.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed text-justify">
+                            <strong class="text-sky-300">• 1.3. Neutral General-Purpose Software &amp; Total Developer Non-Involvement:</strong> Like any standard communication, forwarding, or remote-access software, QR SMS Forwarder: Easy Sync is a dual-use neutral technical tool. Because the Application operates accountlessly with end-to-end AES-256-GCM encryption and zero developer-controlled servers, <span class="text-rose-300 font-medium">GalahatDev has zero visibility into, zero control over, zero technical ability to audit or police, and zero legal responsibility for how any User chooses to install, configure, or utilize the Application</span>. Whether a User employs the software lawfully or unlawfully is exclusively the independent act and sole legal responsibility of that User and does not concern, involve, or create any civil, administrative, or criminal liability for GalahatDev under any legal theory (including contributory, vicarious, or strict liability).
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Mandatory Sender-Mode Biometric / Lock-Screen Gate -->
+            <section class="space-y-4">
+                <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30 mb-2">
+                    <h2 class="text-sm sm:text-base font-bold text-sky-300 tracking-wide uppercase flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                        </svg>
+                        <span>2. Mandatory Sender-Mode Device Owner Authentication (Biometric or Lock-Screen Credential)</span>
+                    </h2>
+                </div>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 2.1. Enforced System Authentication for Sender (Bridge) Mode:</strong> As an explicit technical safeguard against casual unauthorized setup, activating <strong class="text-zinc-100">Sender (Bridge) Mode</strong>, generating or exposing pairing QR codes, and managing critical forwarding roles requires passing native Android device-owner authentication:
+                            <br><span class="text-cyan-300 font-medium">— If biometric security is enrolled on the device:</span> Fingerprint, Face Recognition, or Iris verification is mandatory.
+                            <br><span class="text-cyan-300 font-medium">— If biometric hardware is unavailable or not enrolled:</span> The device's primary Android lock-screen credential (<strong class="text-zinc-200">PIN, Pattern, or Password</strong>) is mandatory.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 2.2. Affirmative Representation &amp; Warranty of Lawful Authority:</strong> By successfully completing biometric or lock-screen authentication on the Sender phone and confirming the explicit on-screen pairing approval dialog, the User legally represents, warrants, and attests that they are the lawful owner of the device or have full, express authorization from the lawful owner to activate forwarding.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 2.3. Sole Responsibility for Compromised, Shared, or Coerced Credentials:</strong> GalahatDev relies exclusively on the Android Operating System's built-in biometric/lock verification and has no means to determine the physical identity of the individual unlocking a phone. If any person misuses a stolen, guessed, shared, coerced, or unlawfully obtained fingerprint, face unlock, PIN, pattern, or device password—or configures a device that has no lock screen enabled—to activate Sender Mode without the owner's consent, <span class="text-rose-300 font-medium">100% of criminal, civil, and statutory liability rests exclusively upon that individual</span>. GalahatDev disclaims all responsibility for unauthorized access arising from weak, shared, disabled, or compromised device locks.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 2.4. Mandatory Transparency &amp; Anti-Stealth Design:</strong> QR SMS Forwarder: Easy Sync is intentionally designed as a visible, non-stealth application with standard launcher icons, explicit Android Notification Listener enrollment, and transparent Foreground Service disclosures. Any attempt to disguise, hide, repackage, or modify the Application to operate covertly constitutes a material breach of this Agreement.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-sky-400 font-mono">3.</span>
+                    <span>QR Pairing Key Custody, Granular Forwarding Controls &amp; Device Security</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 3.1. Confidentiality of Pairing QR Code:</strong> The QR code displayed on the Sender device contains the unique 256-bit AES encryption key linking both devices. You must never photograph, publish, share, or expose your pairing QR code to untrusted individuals. If you suspect unauthorized scanning, loss, or theft of either device, you must immediately tap <strong class="text-zinc-100">"Reset Pairing"</strong> to invalidate the session key and permanently sever the bridge.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 3.2. User Configuration of Forwarding Scope:</strong> You hold exclusive responsibility for selecting which applications are toggled on or off for forwarding on the Sender device, choosing whether remote SMS replying is permitted or locked to read-only mode, and securing your Receiver device with a strong lock screen to prevent unauthorized viewing of forwarded banking OTPs, messages, or calls.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-sky-400 font-mono">4.</span>
+                    <span>Telecommunications Carrier Charges, Dual-SIM Routing &amp; Anti-Spam Rules</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 4.1. Carrier SMS &amp; Data Fees:</strong> Outbound SMS replies sent from the Receiver phone are physically transmitted via the Sender phone's selected SIM card. Standard domestic SMS rates, international SMS tariffs, premium short-code fees, roaming fees, and mobile internet data charges billed by your telecommunications operator are strictly the User's sole financial responsibility. GalahatDev bears zero responsibility for unexpected carrier charges, including charges caused by selecting the wrong SIM slot on a Dual-SIM phone.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 4.2. Prohibition of Spam, Phishing &amp; Commercial Bulk Gateways:</strong> You agree not to use QR SMS Forwarder: Easy Sync as an automated bulk SMS gateway, spam relay, phishing conduit, robocall/harassment tool, or commercial SMS-forwarding resale service in violation of carrier Terms of Service or national telecommunications regulations.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-sky-400 font-mono">5.</span>
+                    <span>Call Alert Limitations, No Voice Bridging &amp; Emergency Services Disclaimer</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 5.1. No Voice Call Answering or Audio Transfer:</strong> The Call Forwarding module notifies the Receiver of incoming and missed calls, optionally rings the Receiver device, and allows silencing the ring or remotely rejecting the call. The Application does <span class="text-zinc-100 font-medium">NOT</span> answer voice calls remotely and does <span class="text-zinc-100 font-medium">NOT</span> bridge, record, or stream voice audio between phones.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 5.2. Not for Life-Safety or Emergency Communications:</strong> QR SMS Forwarder: Easy Sync is <span class="text-rose-300 font-medium">NOT</span> designed, certified, or suitable for emergency services (such as 112, 911, 999), medical monitoring, life-safety alerts, security alarms, or mission-critical industrial systems where delayed or undelivered alerts could result in physical injury, death, or catastrophic loss.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Absolute Limitation of Liability -->
+            <section class="space-y-4">
+                <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 mb-2">
+                    <h2 class="text-sm sm:text-base font-bold text-amber-300 tracking-wide uppercase flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                        </svg>
+                        <span>6. Absolute Limitation of Liability, "As-Is" Provision &amp; Technical Constraints</span>
+                    </h2>
+                    <p class="text-amber-200/80 text-xs mt-1 font-mono">
+                        READ CAREFULLY — THIS SECTION LIMITS ALL REMEDIES AND EXCLUDES DEVELOPER LIABILITY TO THE MAXIMUM EXTENT PERMITTED BY LAW:
+                    </p>
+                </div>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 6.1. Inherent Platform, Network &amp; Third-Party Dependencies:</strong> Reliable real-time forwarding depends on continuous factors outside GalahatDev's control—including uninterrupted internet connectivity on both phones, public MQTT relay broker availability, cellular network reception, Sender device battery charge, Android OS updates, aggressive manufacturer background task killers (Samsung, Xiaomi, Huawei, OPPO, Vivo, OnePlus, etc.), user-granted permissions, and third-party messaging app notification structures (which third-party developers may change without notice). The Application is provided strictly <span class="text-indigo-300 font-mono">"AS-IS"</span> and <span class="text-indigo-300 font-mono">"AS-AVAILABLE"</span> without express or implied warranties of merchantability, fitness for a particular purpose, uninterrupted uptime, or error-free operation.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed text-justify">
+                            <strong class="text-sky-300">• 6.2. Complete Exclusion of Direct, Indirect, Financial &amp; Moral Damages:</strong> Under no circumstances whatsoever shall GalahatDev be liable to the User or any third party for any direct, indirect, incidental, consequential, special, punitive, material, or moral damages—including but not limited to delayed, dropped, duplicated, or undelivered SMS messages, expired banking OTPs or 2FA verification codes, missed business/medical/exam/travel phone calls, financial transaction failures, unauthorized access resulting from leaked QR codes or unlocked devices, carrier billing overages, hardware battery wear, lost profits, reputational harm, or data loss.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Full Indemnification -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-sky-400 font-mono">7.</span>
+                    <span>Complete User Indemnification &amp; Hold Harmless Obligation</span>
+                </h2>
+                <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                    <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed text-justify">
+                        You irrevocably agree to defend, indemnify, and hold completely harmless <span class="text-sky-300 font-medium">GalahatDev</span> from and against any and all claims, demands, lawsuits, criminal complaints, regulatory investigations, privacy enforcement penalties, liabilities, damages, losses, costs, and reasonable attorneys' fees arising out of or relating to: (a) your installation, configuration, use, or <span class="text-rose-300 font-medium">misuse</span> of the Application on any device; (b) any non-consensual monitoring, unauthorized interception, or violation of third-party privacy, telecommunications, or criminal laws; (c) any compromise or misuse of biometric/lock credentials or pairing QR keys; (d) any SMS messages, replies, or content transmitted by you; or (e) your breach of any clause of this Agreement or Privacy Policy.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 8: Financial / Premium Provisions -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-sky-400 font-mono">8.</span>
+                    <span>Premium Features, Subscriptions &amp; Google Play Billing / Refund Rules</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 8.1. Pricing, Auto-Renewal &amp; Cancellation:</strong> Where optional Premium tiers or recurring subscriptions are offered through Google Play, subscriptions automatically renew unless canceled via Google Play Account Settings at least 24 hours before the current billing cycle ends. Uninstalling the Application from your phone does <span class="text-rose-400 font-medium">NOT</span> cancel active Google Play subscriptions. GalahatDev reserves the right to adjust future tier scopes and pricing.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 8.2. Google Play Refund Exclusivity:</strong> All payments, invoices, and refund requests for digital in-app purchases are governed exclusively by <span class="text-indigo-300 font-medium">Google Play Store Refund Policies</span>. GalahatDev does not collect direct payments and cannot issue off-platform cash or wire refunds.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 9: Intellectual Property -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-sky-400 font-mono">9.</span>
+                    <span>Intellectual Property, License Scope &amp; Prohibited Technical Conduct</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 9.1. Limited Personal License:</strong> Subject to strict compliance with this Agreement, GalahatDev grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable license to install and operate the Application for lawful personal use. All source code, cryptographic wrappers, UI designs, custom 3D components, icons, and branding remain the exclusive intellectual property of GalahatDev.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 9.2. Strict Prohibition on Tampering &amp; Reverse Engineering:</strong> You may not reverse engineer, decompile, disassemble, clone, patch, crack, bypass biometric/lock-screen gates, strip notification transparency disclosures, circumvent billing verification, or redistribute modified APKs of QR SMS Forwarder: Easy Sync. Violation terminates your license automatically and entitles GalahatDev to pursue civil and criminal remedies.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 10: Amendments, Severability & Governing Law -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-sky-400 font-mono">10.</span>
+                    <span>Amendments, Termination, Severability &amp; Exclusive Governing Law</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 10.1. Unilateral Amendments &amp; Service Continuity:</strong> GalahatDev reserves the right to modify this Agreement, update security mechanisms, or discontinue the Application or relay support at any time without prior individual notice. Continued use after publication of revisions constitutes full acceptance.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 10.2. Severability &amp; Entire Agreement:</strong> If any provision of this Agreement is found unlawful, void, or unenforceable by a competent court, that provision shall be enforced to the maximum permissible extent and all remaining clauses shall continue in full legal force and effect. Failure by GalahatDev to enforce any right shall not constitute a waiver of that right.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 10.3. Applicable Law &amp; Exclusive Jurisdiction:</strong> Regardless of the geographic location or localized language of the User, the laws of the <span class="text-zinc-100 font-medium">Republic of Turkey</span> govern the interpretation, validity, and enforcement of this Agreement. The Courts and Enforcement Directorates of <span class="text-zinc-100 font-medium">Bartın, Turkey</span> shall have sole and exclusive jurisdiction over any dispute arising out of or relating to this Agreement or the Application.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-sky-500/20 transition-colors space-y-2">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-sky-300">• 10.4. Official Legal Contact:</strong> All legal notices, abuse reports, or formal inquiries must be directed to GalahatDev at:
+                        </p>
+                        <a href="mailto:msultan@galahat.com" class="inline-flex items-center space-x-2 text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors">
+                            <span>msultan@galahat.com</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="pt-6 border-t border-zinc-800/60 text-center text-xs text-zinc-400 font-mono tracking-wide">
+                By installing, authenticating Sender Mode, or continuing to use QR SMS Forwarder: Easy Sync, you unconditionally accept this Agreement and our Privacy Policy in full.
+            </div>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto px-6 py-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 mt-12 relative z-10">
+        <p>&copy; 2026 Galahat Dev. All rights reserved.</p>
+
+        <div class="flex items-center space-x-6 mt-4 sm:mt-0">
+            <a id="gp-link"
+               href="https://play.google.com/store/apps/developer?id=Galahat+Dev"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="hover:text-zinc-300 transition-all duration-500 whitespace-nowrap">
+                Google Play
+            </a>
+
+            <div id="contact-wrapper" class="relative overflow-hidden h-5 w-16 transition-all duration-500 ease-out flex items-center justify-end">
+                <button onclick="revealEmail()" id="contact-btn" class="hover:text-zinc-300 transition-all duration-300 text-right whitespace-nowrap cursor-pointer">
+                    Contact
+                </button>
+                <a href="mailto:msultan@galahat.com" id="email-text" class="hover:text-sky-400 transition-all duration-500 absolute right-0 opacity-0 translate-y-3 pointer-events-none whitespace-nowrap">
+                    msultan@galahat.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.6 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.speedY = (Math.random() - 0.5) * 0.45;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                if (mouse.x !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        let force = (mouse.radius - distance) / mouse.radius;
+                        this.x -= (dx / distance) * force * 1.5;
+                        this.y -= (dy / distance) * force * 1.5;
+                    }
+                }
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.floor((canvas.width * canvas.height) / 14000);
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 115) {
+                        let opacity = 1 - (distance / 115);
+                        ctx.strokeStyle = `rgba(56, 189, 248, ${opacity * 0.18})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        animate();
+
+        function revealEmail() {
+            const btn = document.getElementById('contact-btn');
+            const email = document.getElementById('email-text');
+            const wrapper = document.getElementById('contact-wrapper');
+            const gpLink = document.getElementById('gp-link');
+            gpLink.classList.add('-translate-x-3');
+            wrapper.classList.remove('w-16');
+            wrapper.classList.add('w-44');
+            btn.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+            setTimeout(() => {
+                email.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+                email.classList.add('opacity-100', 'translate-y-0');
+            }, 80);
+        }
+    </script>
+</body>
+</html>
