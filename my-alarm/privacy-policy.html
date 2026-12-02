@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — My Alarm: Alarm Clock &amp; Task</title>
+    <!-- Favicon & Touch Icon -->
+    <link rel="icon" type="image/png" href="../assets/images/brand/galahat-logo.png">
+    <link rel="apple-touch-icon" href="../assets/images/brand/galahat-logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        brand: ['"Syncopate"', 'sans-serif'],
+                    },
+                    animation: {
+                        'aurora-spin': 'aurora 18s linear infinite',
+                        'aurora-reverse': 'auroraRev 22s linear infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%': { transform: 'rotate(0deg) scale(1) translateY(0px)' },
+                            '50%': { transform: 'rotate(180deg) scale(1.15) translateY(-30px)' },
+                            '100%': { transform: 'rotate(360deg) scale(1) translateY(0px)' }
+                        },
+                        auroraRev: {
+                            '0%': { transform: 'rotate(360deg) scale(1.1) translateY(0px)' },
+                            '50%': { transform: 'rotate(180deg) scale(0.9) translateY(40px)' },
+                            '100%': { transform: 'rotate(0deg) scale(1.1) translateY(0px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            background-color: #09090b;
+            overflow-x: clip;
+        }
+        .bg-grid {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+        .bg-fixed-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100vh;
+            height: 100lvh;
+            min-height: calc(100vh + 180px);
+            transform: translate3d(0, 0, 0);
+            -webkit-transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen flex flex-col justify-between relative overflow-x-clip">
+
+    <!-- Dynamic Animated Background Layer -->
+    <div class="bg-fixed-layer pointer-events-none z-0 overflow-hidden">
+        <div class="absolute inset-0 bg-grid opacity-60"></div>
+        <div class="absolute -top-40 -left-20 w-[550px] h-[550px] bg-gradient-to-br from-cyan-500/20 via-teal-500/10 to-transparent rounded-full blur-[110px] animate-aurora-spin"></div>
+        <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] bg-gradient-to-bl from-indigo-500/15 via-teal-400/15 to-transparent rounded-full blur-[130px] animate-aurora-reverse"></div>
+        <div class="absolute -bottom-32 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-cyan-600/15 via-emerald-500/10 to-transparent rounded-full blur-[120px] animate-aurora-spin"></div>
+        <canvas id="bg-canvas" class="absolute inset-0 w-full h-full opacity-65"></canvas>
+    </div>
+
+    <!-- Header / Brand & Navigation -->
+    <header class="w-full max-w-4xl mx-auto px-6 py-10 flex items-center justify-between relative z-10">
+        <a href="../index.html"
+           class="flex items-center space-x-4 group cursor-pointer"
+           title="Galahat Dev Portfolio">
+            <div class="w-12 h-12 rounded-2xl overflow-hidden shadow-lg shadow-cyan-950/40 group-hover:scale-105 group-hover:border-cyan-500/40 transition-all duration-300 border border-zinc-800/80 bg-zinc-900/80 backdrop-blur-md p-1">
+                <img src="../assets/images/brand/galahat-logo.png"
+                     alt="Galahat Dev Logo"
+                     class="w-full h-full object-contain rounded-xl">
+            </div>
+            <div class="flex items-baseline space-x-1.5">
+                <span class="font-brand font-normal text-lg sm:text-xl tracking-[0.22em] text-zinc-100 group-hover:text-cyan-300 transition-colors uppercase">
+                    Galahat
+                </span>
+                <span class="font-brand font-bold text-xs sm:text-sm tracking-[0.18em] text-zinc-400 group-hover:text-cyan-400 transition-colors uppercase">
+                    Dev
+                </span>
+            </div>
+        </a>
+
+        <div class="flex items-center space-x-2">
+            <a href="terms-of-service.html" class="hidden sm:inline-flex items-center space-x-1.5 text-xs font-semibold text-zinc-400 hover:text-cyan-300 transition-colors bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <span>Terms of Use</span>
+            </a>
+            <a href="index.html" class="inline-flex items-center space-x-1.5 text-xs font-semibold text-zinc-400 hover:text-cyan-300 transition-colors bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <span>Overview</span>
+            </a>
+            <a href="../index.html" class="inline-flex items-center space-x-2 text-xs font-semibold text-zinc-400 hover:text-cyan-300 transition-colors group bg-zinc-900/70 border border-zinc-800/80 backdrop-blur-md px-3.5 py-1.5 rounded-full shadow-sm">
+                <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                </svg>
+                <span>Home</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="w-full max-w-4xl mx-auto px-6 py-6 flex-grow relative z-10">
+
+        <!-- App Identity Card & Header -->
+        <div class="mb-10 border-b border-zinc-900 pb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-6">
+                <!-- App Info -->
+                <div class="flex items-center space-x-4">
+                    <div class="relative w-16 h-16 rounded-2xl bg-zinc-800 border border-zinc-700/60 flex items-center justify-center overflow-hidden shadow-md flex-shrink-0">
+                        <div class="absolute -inset-1 bg-gradient-to-tr from-teal-500 via-cyan-400 to-amber-200 rounded-2xl blur-sm opacity-40"></div>
+                        <img src="../assets/images/my-alarm/icon.png" alt="My Alarm App Icon" class="relative w-full h-full object-cover rounded-2xl">
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 mb-1 backdrop-blur-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                            <span>Official App Policy</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-100">
+                            My Alarm: Alarm Clock &amp; Task
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Google Play Link -->
+                <a href="https://play.google.com/store/apps/details?id=com.galahatdev.myalarm"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center space-x-2 text-xs font-semibold text-cyan-400 hover:text-cyan-300 bg-zinc-900/80 hover:bg-zinc-800/80 border border-zinc-800 hover:border-cyan-500/30 px-4 py-2.5 rounded-xl transition-all self-start sm:self-auto shadow-sm backdrop-blur-md">
+                    <span>View on Google Play</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight mb-2 bg-gradient-to-r from-zinc-100 via-zinc-300 to-zinc-500 bg-clip-text text-transparent">
+                Comprehensive Privacy Policy &amp; Data Security Statement
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-500 font-mono">
+                Effective and Last Updated: <span class="text-cyan-400/80">December 1, 2026</span> &nbsp;|&nbsp; Version 2.0
+            </p>
+        </div>
+
+        <!-- Document Body Card -->
+        <article class="bg-zinc-900/40 backdrop-blur-md border border-zinc-800/80 rounded-3xl p-6 sm:p-10 space-y-10 text-zinc-300 leading-relaxed text-sm sm:text-base font-light shadow-2xl shadow-cyan-950/20">
+
+            <!-- Introduction Section -->
+            <section class="border-b border-zinc-800/60 pb-8 space-y-4">
+                <p class="text-zinc-300 leading-relaxed text-justify">
+                    This Comprehensive Privacy Policy and Data Security Statement ("Privacy Policy") applies to the mobile application <span class="text-cyan-300 font-medium">My Alarm: Alarm Clock &amp; Task</span> (published locally as <span class="text-cyan-300 font-medium">Alarmım</span>, package identifier <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">com.galahatdev.myalarm</code>, including all localized global store releases and translated titles, collectively referred to as the "Application"), designed, developed, operated, and exclusively owned by independent software developer <span class="text-cyan-300 font-medium">GalahatDev</span> ("Developer").
+                </p>
+                <p class="text-zinc-400 leading-relaxed text-justify text-xs sm:text-sm">
+                    This document becomes legally binding upon downloading, installing, or operating the Application via the Google Play Store or any authorized distribution platform. Formulated in strict compliance with the <span class="text-indigo-300 font-medium">GDPR</span> (General Data Protection Regulation), <span class="text-indigo-300 font-medium">CCPA / CPRA</span> (California Consumer Privacy Act), <span class="text-indigo-300 font-medium">KVKK</span> (Turkish Law No. 6698 on the Protection of Personal Data), and <span class="text-indigo-300 font-medium">Google Play User Data &amp; AI Policies</span>, this policy exhaustively details how local alarm data, camera frames, on-device Vision AI models, real-time pose/skeleton tracking, device permissions, ads, and in-app purchases operate.
+                </p>
+            </section>
+
+            <!-- Section 1 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">1.</span>
+                    <span>Data Controller Declaration, Serverless Zero-Database Architecture &amp; Account Exemption</span>
+                </h2>
+                <p class="text-zinc-400">
+                    The Application is architected from the ground up following <span class="text-zinc-200 font-medium">"Privacy by Design"</span> and <span class="text-zinc-200 font-medium">"Privacy by Default"</span> principles:
+                </p>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">1.1. No Accounts, Logins, or Personal Profiles:</strong> Using any standard, AI, workout, or premium feature never requires creating an account or providing a name, email address, phone number, password, biometric profile, or third-party social sign-in (Google, Facebook, Apple, etc.).
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">1.2. Zero Developer Cloud Databases:</strong> GalahatDev does not own, lease, or operate remote user databases, cloud photo storage, or analytics tracking backends. We never collect, store, sell, rent, or broker your alarm schedules, home inventory lists, photos, camera feeds, body movement metrics, contacts, SMS, call logs, or GPS location.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">1.3. Sandboxed Local Storage Guarantee:</strong> All alarm schedules, recurring days, ringtones, custom theme wallpaper selections, enabled household object preferences, and task difficulty settings are stored exclusively inside your Android device's private sandbox (<code class="text-xs text-indigo-300 bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-500/20 font-mono">SharedPreferences</code> and internal application files). Uninstalling the Application or clearing app storage permanently erases all local records; the Developer has zero technical capability to access or recover them.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: On-Device Vision AI (Find Object) -->
+            <section class="space-y-4">
+                <div class="p-5 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 space-y-2">
+                    <h2 class="text-base sm:text-lg font-bold text-cyan-300 tracking-tight flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                        </svg>
+                        <span>2. On-Device Multimodal Vision AI ("Find Object" Mission) &amp; External Model Download (~2.59 GB)</span>
+                    </h2>
+                    <p class="text-cyan-100/80 text-xs leading-relaxed">
+                        The optional <strong>Find Object</strong> mission uses a local multimodal Vision AI model so that every photo you take inside your home stays 100% private and offline on your phone.
+                    </p>
+                </div>
+
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">2.1. Optional External Model Download (Hugging Face):</strong> To keep the Google Play download lightweight, the multimodal AI model (<code class="text-xs text-teal-300 font-mono">gemma-4-E2B-it.litertlm</code>, approximately <span class="text-zinc-100 font-medium">2.59 GB</span>) is not bundled inside the initial APK. If—and only if—you explicitly choose to activate the Find Object mission and confirm the download dialog, the Application downloads the model directly over encrypted HTTPS from the official <span class="text-indigo-300 font-medium">Hugging Face</span> community repository (<code class="text-xs text-zinc-300 font-mono">huggingface.co/litert-community</code>) with resumable HTTP Range support and stores it solely in the Application's private local directory (<code class="text-xs text-zinc-300 font-mono">filesDir/ai_models</code>). During this direct download, Hugging Face's CDN may receive standard HTTP connection metadata (such as your IP address and download byte range) governed strictly by Hugging Face's Privacy Policy. GalahatDev never receives, proxies, or logs these requests.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">2.2. 100% Offline On-Device Photo Verification (Zero Cloud Upload):</strong> Once downloaded, the AI engine (<span class="text-indigo-300 font-medium">Google LiteRT-LM</span> running Gemma 4 E2B on your device's GPU or CPU) operates completely offline without requiring an internet connection. When you photograph a randomly selected household object from your enabled checklist, the frame is resized in memory (max 512px) solely to confirm whether the requested object is visible. <span class="text-teal-300 font-medium">Captured photos are NEVER saved to your device gallery, NEVER written to permanent disk storage, NEVER used to train any AI model, and NEVER transmitted to GalahatDev, Google, Hugging Face, or any third party.</span> Image buffers are immediately purged from volatile memory (RAM) as soon as verification completes.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">2.3. Storage Control &amp; Removal:</strong> The downloaded AI model and its local runtime cache (<code class="text-xs text-zinc-300 font-mono">litert_cache</code>) reside entirely on your device and can be deleted at any time by clearing the Application's storage in Android Settings or uninstalling the Application.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Real-Time Pose & Skeleton Tracking -->
+            <section class="space-y-4">
+                <div class="p-5 rounded-2xl bg-teal-500/10 border border-teal-500/30 space-y-2">
+                    <h2 class="text-base sm:text-lg font-bold text-teal-300 tracking-tight flex items-center space-x-2">
+                        <svg class="w-5 h-5 flex-shrink-0 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                        </svg>
+                        <span>3. Real-Time Camera Pose &amp; Skeletal Tracking (Squats, Push-ups, Sit-ups) — Non-Biometric Guarantee</span>
+                    </h2>
+                    <p class="text-teal-100/80 text-xs leading-relaxed">
+                        Camera-based exercise missions analyze temporary geometric joint angles locally on your phone to count workout repetitions—without recording video or extracting biometric identity data.
+                    </p>
+                </div>
+
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">3.1. Local On-Device Skeletal Estimation (MediaPipe Pose Landmarker):</strong> When you activate the <span class="text-zinc-100 font-medium">Squats</span>, <span class="text-zinc-100 font-medium">Push-ups</span>, or <span class="text-zinc-100 font-medium">Sit-ups</span> missions, the Application opens your device camera and runs the bundled offline <span class="text-indigo-300 font-medium">Google MediaPipe Tasks Vision PoseLandmarker</span> model (<code class="text-xs text-zinc-300 font-mono">pose_landmarker_lite.task</code>) directly on your device's GPU/CPU. It calculates 33 ephemeral body joint coordinates (e.g., shoulder, elbow, wrist, hip, knee, ankle) strictly to draw the live visual skeleton overlay and compute real-time joint angles for rep counting.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">3.2. Zero Biometric Identification, Zero Video Recording &amp; Ephemeral RAM Processing:</strong> The Application performs <span class="text-teal-300 font-medium">NO facial recognition, NO biometric identity extraction, NO voice/audio recording, NO video recording, and NO screenshot capture</span>. Every camera frame and its corresponding 33 geometric landmark coordinates exist solely in volatile memory (RAM) for a fraction of a second during active exercise counting and are immediately overwritten and destroyed once processed or when the mission ends. No body geometry or exercise data ever leaves your device.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Complete Permissions Inventory -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">4.</span>
+                    <span>Complete Inventory of Android Permissions &amp; Hardware Access</span>
+                </h2>
+                <p class="text-zinc-400">
+                    Every Android permission requested by <code class="text-xs text-zinc-300 font-mono">com.galahatdev.myalarm</code> serves an explicit, user-facing wake-up or mission function:
+                </p>
+
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.1. Camera (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">CAMERA</code>):</strong> Activated solely during (a) Barcode/QR Code registration and scanning via local ML Kit, (b) Find Object AI photo verification via offline Gemma 4 E2B, and (c) real-time Squats, Push-ups, and Sit-ups skeletal pose counting via offline MediaPipe. Never accessed silently in the background; zero images or videos are saved or uploaded.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.2. Notifications, Exact Alarms, Full-Screen &amp; Boot Persistence (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">POST_NOTIFICATIONS</code>, <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">SCHEDULE_EXACT_ALARM</code>, <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">USE_EXACT_ALARM</code>, <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">USE_FULL_SCREEN_INTENT</code>, <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">FOREGROUND_SERVICE_SPECIAL_USE</code>, <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">RECEIVE_BOOT_COMPLETED</code>, <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">VIBRATE</code>):</strong> Ensures alarms, snooze countdowns, wake-up verification tests, and circular timers fire with millisecond accuracy, appear on lock screens, persist across device reboots, and show download progress notifications when downloading the optional AI model.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.3. Display Over Other Apps (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">SYSTEM_ALERT_WINDOW</code>) &amp; Battery Optimization Exemption (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code>):</strong> Allows the alarm and wake-up test screens to wake and appear immediately over locked screens or foreground apps, and prevents Android Doze Mode or manufacturer task killers from terminating scheduled alarm timers.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.4. Physical Activity &amp; Motion Sensors (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">ACTIVITY_RECOGNITION</code>) &amp; NFC (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">NFC</code>):</strong> Motion sensors (step counter/accelerometer) are read strictly during active Walking and Shake missions—never logged for background fitness tracking. NFC is used solely to locally match the unique ID of an NFC tag or sticker registered by the user for the NFC Tag Tap mission.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.5. Optional Advanced App Protection (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">BIND_DEVICE_ADMIN</code>):</strong> Voluntarily enabled by heavy sleepers to prevent instinctually force-stopping or uninstalling the Application while an alarm is ringing. This permission is strictly restricted to uninstall/force-stop protection and NEVER performs remote wipes, lock-screen password modifications, or enterprise management. Users may revoke it at any time in Android Settings &rarr; Security &rarr; Device Admin Apps.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">4.6. Network Access (<code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">INTERNET</code>, <code class="text-xs text-teal-300 bg-teal-500/10 px-1.5 py-0.5 rounded border border-teal-500/20 font-mono">AD_ID</code>) &amp; Custom Gallery Wallpapers:</strong> Internet access is used solely for Google AdMob ads (free tier), Google Play Billing, Google Play Integrity / In-App Updates, optional 2.59 GB AI model download from Hugging Face, and voluntary user-initiated bug/suggestion submissions. Custom alarm wallpapers selected via the Android Photo Picker are accessed only for the specific image chosen by the user and remain stored locally.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">5.</span>
+                    <span>Third-Party Services: Google AdMob, Play Integrity &amp; In-App Updates</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">5.1. Google AdMob Advertising SDK:</strong> To keep all 16 wake-up missions 100% free, the ad-supported version integrates <span class="text-indigo-300 font-medium">Google AdMob</span> (Banner, Native, Interstitial, App Open, and optional Rewarded Video ads). AdMob may process your device's Google Advertising ID (AAID), IP-derived coarse region, hardware profile, and ad interaction metrics strictly under Google's Privacy Policy. AdMob SDKs never receive access to your camera feeds, AI inference results, or alarm contents. Upgrading to Premium permanently removes ads. You may reset or opt out of personalized ads at any time in Android Settings &rarr; Google &rarr; Ads.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">5.2. Google Play Integrity API &amp; In-App Updates:</strong> The Application integrates official Google Play Services libraries (<span class="text-indigo-300 font-medium">Play Integrity API</span> and <span class="text-indigo-300 font-medium">Play In-App Updates</span>) to verify genuine Play Store installation, guard against tampered/cracked binaries, and notify users of newer versions. All attestation telemetry is handled exclusively by Google Play Services under Google's Privacy Policy.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">6.</span>
+                    <span>In-App Purchases, Free Trials, Subscriptions &amp; PCI-DSS Financial Protection</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">6.1. Premium Tiers:</strong> Users may optionally enjoy a 7-Day Free Trial (when offered), subscribe to auto-renewing <span class="text-zinc-200 font-medium">Monthly</span> or <span class="text-zinc-200 font-medium">Yearly</span> plans, or purchase a one-time <span class="text-teal-300 font-medium">Lifetime Premium</span> package to remove advertisements and unlock gallery background customization without ads.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">6.2. Financial Data Isolation:</strong> All transactions, invoicing, renewals, and refunds are processed exclusively via PCI-DSS-compliant <span class="text-indigo-300 font-medium">Google Play Billing</span>. GalahatDev never receives, sees, or stores credit card numbers, CVV codes, bank credentials, or billing addresses.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">7.</span>
+                    <span>Voluntary User Feedback, Bug Reports &amp; Telegram Bot API Transmission</span>
+                </h2>
+                <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/80 hover:border-cyan-500/20 transition-colors space-y-3">
+                    <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                        Messages submitted voluntarily through the <strong class="text-cyan-300">"Report Bug"</strong>, <strong class="text-cyan-300">"Suggestions"</strong>, or <strong class="text-cyan-300">"Task Suggestion"</strong> screens are used exclusively to diagnose issues and improve the Application:
+                    </p>
+                    <ul class="list-disc list-inside space-y-1.5 text-zinc-400 text-xs sm:text-sm pl-2">
+                        <li><strong class="text-zinc-200">Strictly Voluntary Input:</strong> Only the text you explicitly enter (optional name/email, title, description) and any screenshots you manually attach are transmitted.</li>
+                        <li><strong class="text-zinc-200">Transmission Conduit:</strong> Submitted reports are dispatched over encrypted HTTPS to GalahatDev's private support channel via the <span class="text-indigo-300 font-medium">Telegram Bot API</span>.</li>
+                        <li><strong class="text-zinc-200">Content Hygiene:</strong> No silent device identifiers, alarm schedules, camera photos, or saved files are attached automatically. Please never include passwords, financial details, or sensitive personal data in feedback forms.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 8 -->
+            <section class="space-y-4">
+                <h2 class="text-lg sm:text-xl font-semibold text-zinc-100 tracking-tight flex items-center space-x-2">
+                    <span class="text-cyan-400 font-mono">8.</span>
+                    <span>Children's Privacy, Statutory Rights (GDPR / CCPA / KVKK) &amp; Contact</span>
+                </h2>
+                <div class="space-y-3 pl-1 sm:pl-3">
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">8.1. Children's Privacy (COPPA):</strong> Because the Application operates without accounts or cloud databases, it does not knowingly collect personal information from children under 13 (or the minimum digital consent age in your jurisdiction). Minors should use the Application—particularly physical workout missions and optional large AI model downloads—under parental or guardian supervision.
+                        </p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-zinc-950/60 border border-zinc-800/60 hover:border-cyan-500/20 transition-colors space-y-3">
+                        <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed">
+                            <strong class="text-cyan-300">8.2. Your Rights &amp; Direct Contact:</strong> Because all alarm settings, custom photos, and AI models stay exclusively on your device, you hold complete local control to inspect or permanently delete all data at any instant via Android Settings or uninstallation. If you submitted a voluntary support message and wish to request its deletion, or if you have any legal or technical questions, contact GalahatDev directly. Verified inquiries are answered within 30 business days.
+                        </p>
+                        <div class="pt-1">
+                            <a href="mailto:msultan@galahat.com" class="inline-flex items-center space-x-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+                                <span>msultan@galahat.com</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-4xl mx-auto px-6 py-8 border-t border-zinc-900 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 mt-12 relative z-10">
+        <p>&copy; 2026 Galahat Dev. All rights reserved.</p>
+
+        <div class="flex items-center space-x-6 mt-4 sm:mt-0">
+            <a id="gp-link"
+               href="https://play.google.com/store/apps/developer?id=Galahat+Dev"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="hover:text-zinc-300 transition-all duration-500 whitespace-nowrap">
+                Google Play
+            </a>
+
+            <div id="contact-wrapper" class="relative overflow-hidden h-5 w-16 transition-all duration-500 ease-out flex items-center justify-end">
+                <button onclick="revealEmail()" id="contact-btn" class="hover:text-zinc-300 transition-all duration-300 text-right whitespace-nowrap cursor-pointer">
+                    Contact
+                </button>
+                <a href="mailto:msultan@galahat.com" id="email-text" class="hover:text-cyan-400 transition-all duration-500 absolute right-0 opacity-0 translate-y-3 pointer-events-none whitespace-nowrap">
+                    msultan@galahat.com
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouse = { x: null, y: null, radius: 140 };
+
+        let lastCanvasWidth = 0;
+        function resizeCanvas() {
+            const w = window.innerWidth;
+            const h = Math.max(window.innerHeight + 180, window.screen ? window.screen.height : 0);
+            if (w === lastCanvasWidth && canvas.height >= window.innerHeight) return;
+            lastCanvasWidth = w;
+            canvas.width = w;
+            canvas.height = h;
+            initParticles();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.6 + 0.8;
+                this.speedX = (Math.random() - 0.5) * 0.45;
+                this.speedY = (Math.random() - 0.5) * 0.45;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+                if (mouse.x !== null) {
+                    let dx = mouse.x - this.x;
+                    let dy = mouse.y - this.y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < mouse.radius) {
+                        let force = (mouse.radius - distance) / mouse.radius;
+                        this.x -= (dx / distance) * force * 1.5;
+                        this.y -= (dy / distance) * force * 1.5;
+                    }
+                }
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(45, 212, 191, 0.45)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.floor((canvas.width * canvas.height) / 14000);
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particles.length; a++) {
+                for (let b = a + 1; b < particles.length; b++) {
+                    let dx = particles[a].x - particles[b].x;
+                    let dy = particles[a].y - particles[b].y;
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < 115) {
+                        let opacity = 1 - (distance / 115);
+                        ctx.strokeStyle = `rgba(20, 184, 166, ${opacity * 0.18})`;
+                        ctx.lineWidth = 0.7;
+                        ctx.beginPath();
+                        ctx.moveTo(particles[a].x, particles[a].y);
+                        ctx.lineTo(particles[b].x, particles[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            connectParticles();
+            requestAnimationFrame(animate);
+        }
+
+        resizeCanvas();
+        animate();
+
+        function revealEmail() {
+            const btn = document.getElementById('contact-btn');
+            const email = document.getElementById('email-text');
+            const wrapper = document.getElementById('contact-wrapper');
+            const gpLink = document.getElementById('gp-link');
+
+            gpLink.classList.add('-translate-x-3');
+            wrapper.classList.remove('w-16');
+            wrapper.classList.add('w-44');
+            btn.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+
+            setTimeout(() => {
+                email.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+                email.classList.add('opacity-100', 'translate-y-0');
+            }, 80);
+        }
+    </script>
+
+</body>
+</html>
