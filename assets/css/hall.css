@@ -1,0 +1,59 @@
+/* The sample hall with its day scrubber: home page and TLI Steel Inspector page. Loaded after site.css. */
+.hall {
+  position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 100vh; min-height: 100svh;
+  padding: 104px var(--gut) 0; overflow: clip;
+  background: radial-gradient(90% 100% at 66% 26%, #fbfcfc 0%, #eceef1 46%, #d3d8df 100%);
+}
+.view { position: absolute; inset: 0; z-index: 0; }
+.view .frame { top: 76px; bottom: 252px; left: 41vw; right: 1vw; width: auto; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; touch-action: pan-y; cursor: grab; }
+.view canvas:active { cursor: grabbing; }
+.view.ready canvas { opacity: 1; }
+.view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.js .view:not(.flat) img { display: none; }
+.hall .lead { width: 40%; max-width: 560px; padding-bottom: 32px; pointer-events: none; }
+.hall .lead a { pointer-events: auto; }
+.hall .lead h1, .hall .lead h2 { font-size: clamp(40px, 4.9vw, 80px); max-width: 7.4em; }
+.hall .lead .app { margin: 0 0 22px; max-width: none; font-size: 17px; color: var(--ink); }
+.hall .lead .go { max-width: none; font-size: 17px; }
+.soon { color: var(--soft); }
+
+.tag {
+  position: absolute; z-index: 3; left: 0; top: 0; padding: 10px 14px; border-radius: 4px; background: var(--ink); color: #fff;
+  font-size: 15px; line-height: 1.4; pointer-events: none; white-space: nowrap; will-change: transform;
+}
+.tag b { display: block; font-weight: 600; }
+.tag span { color: #c4ccd8; }
+
+.days { position: relative; z-index: 1; padding-bottom: 22px; }
+.now { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; margin-bottom: 28px; font-variant-numeric: tabular-nums; }
+.day b { color: var(--ink); font-size: 24px; font-weight: 600; font-stretch: 112%; letter-spacing: -.015em; }
+.day { color: var(--soft); }
+.key { display: flex; flex-wrap: wrap; gap: 6px clamp(18px, 2.4vw, 36px); color: var(--soft); font-size: 16px; }
+.key li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 9px; border-radius: 2px; background: var(--c); }
+.key b { color: var(--ink); font-weight: 600; display: inline-block; min-width: 3.4em; }
+.chart { position: relative; height: 92px; border-bottom: 1px solid #aab2bd; }
+.chart svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; }
+.chart i { position: absolute; top: -8px; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: var(--ink); pointer-events: none; }
+.chart i::before { content: ""; position: absolute; left: 50%; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 4px rgba(255, 255, 255, .8); }
+.chart input { position: absolute; z-index: 1; inset: -20px -11px 0; width: calc(100% + 22px); height: calc(100% + 20px); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.chart:has(input:focus-visible) i::before { box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--blue); }
+.days .note { margin-top: 12px; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  /* words, then the hall, then the days right under it, so both are in view while dragging */
+  .hall { --model: clamp(230px, 36vh, 520px); padding-top: 96px; grid-template-rows: auto 1fr; }
+  .view .frame { top: auto; bottom: 240px; left: 0; right: 0; height: var(--model); }
+  .hall .lead { width: auto; max-width: 640px; padding: 0; align-self: start; }
+  .days { align-self: end; padding-top: calc(var(--model) + 16px); }
+  .hall .lead h1, .hall .lead h2 { font-size: clamp(36px, 7vw, 64px); }
+}
+@media (max-width: 760px) {
+  .hall .lead h1, .hall .lead h2 { font-size: clamp(34px, 9.8vw, 52px); }
+  .hall .lead .app { margin-bottom: 14px; }
+  .hall .lead .go { margin-top: 20px; }
+  .key { display: grid; grid-template-columns: 1fr 1fr; width: 100%; font-size: 15px; }
+  .key b { min-width: 0; }
+  .chart { height: 72px; }
+  .view .frame { bottom: 268px; }
+}
