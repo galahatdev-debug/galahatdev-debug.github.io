@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TLI Steel Inspector: ERP for steel fabricators</title>
+    <meta name="description" content="A Windows ERP for steel fabricators. Tekla model intake, cutting plans, plate nesting, bolts, paint, prices, fabrication and site tracking, workers, pay and reports.">
+    <meta name="theme-color" content="#e9ebee">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/tli-steel-inspector/icon.svg">
+    <link rel="apple-touch-icon" href="../assets/images/brand/galahat-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/hall.css">
+    <link rel="stylesheet" href="../assets/css/tli.css">
+    <link rel="stylesheet" href="../assets/css/crew.css">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+    <header class="top">
+        <a class="brand" href="../index.html" aria-label="Galahat Dev, home">
+            <img src="../assets/images/brand/mark.svg" alt="" width="30" height="33">
+            <span>Galahat Dev</span>
+        </a>
+        <nav aria-label="Main">
+            <a class="wide" href="#cutting" data-t="nav_try">Try it</a>
+            <a class="wide" href="#modules" data-t="nav_modules">Features</a>
+            <a class="wide" href="#contact" data-t="nav_contact">Contact</a>
+            <span class="langs">
+                <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
+                <button type="button" data-lang="tr" aria-pressed="false" lang="tr">Türkçe</button>
+            </span>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- The sample hall: every piece takes the colour of its stage on the chosen day (assets/js/hall.js) -->
+        <section class="hall" id="hall">
+            <div class="view" id="view" role="img" data-t-label="view_label" aria-label="3D model of a steel hall. Each piece is coloured by its stage on the chosen day.">
+                <div class="frame"><img src="../assets/images/tli-steel-inspector/hall.webp" alt="" width="1500" height="707"></div>
+            </div>
+            <div class="tag" id="tag" hidden></div>
+
+            <div class="lead">
+                <p class="app"><img src="../assets/images/tli-steel-inspector/icon.svg" alt="" width="40" height="40"> TLI Steel Inspector</p>
+                <h1 data-t="h1">Know where every piece is.</h1>
+                <p data-t="lead">A Windows ERP for steel fabricators. It reads your Tekla model, plans the cutting and follows each piece through the shop to the site.</p>
+                <p class="go">
+                    <a class="btn dark" href="mailto:msultan@galahat.com?subject=TLI%20Steel%20Inspector" data-t="cta">Write to us</a>
+                    <span class="soon" data-t="soon">In development, coming soon</span>
+                </p>
+            </div>
+
+            <div class="days">
+                <div class="now">
+                    <p class="day"><b id="day-n">Day 38</b> <span id="day-t">of 50</span></p>
+                    <ul class="key">
+                        <li style="--c:#b87c1a"><span data-t="s_shop">In the shop</span> <b id="k0">&nbsp;</b></li>
+                        <li style="--c:#983a2a"><span data-t="s_paint">Painted</span> <b id="k1">&nbsp;</b></li>
+                        <li style="--c:#9a70c8"><span data-t="s_ship">Shipped</span> <b id="k2">&nbsp;</b></li>
+                        <li style="--c:#2354c7"><span data-t="s_up">Erected</span> <b id="k3">&nbsp;</b></li>
+                    </ul>
+                </div>
+                <div class="chart">
+                    <svg id="bands" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                    <i id="head" aria-hidden="true"></i>
+                    <input id="scrub" type="range" min="0" max="50" step="0.1" value="38" data-t-label="scrub_label" aria-label="Day of the project">
+                </div>
+                <p class="note" data-t="sample">Sample project: a 24 × 36 m hall, 200 assemblies, 45 tonnes. Drag the day, or pick a piece.</p>
+            </div>
+        </section>
+
+        <nav class="toc" id="toc" data-t-label="toc_label" aria-label="On this page">
+            <a href="#devices" data-t="toc_devices">Devices</a>
+            <a href="#model" data-t="toc_model">Tekla model</a>
+            <a href="#project" data-t="toc_project">Project page</a>
+            <a href="#viewer" data-t="toc_viewer">3D tracking</a>
+            <a href="#customer" data-t="toc_customer">Customer code</a>
+            <a href="#operations" data-t="toc_operations">Operations</a>
+            <a href="#cutting" data-t="toc_cutting">Cutting</a>
+            <a href="#plates" data-t="toc_plates">Plates</a>
+            <a href="#prices" data-t="toc_prices">Prices</a>
+            <a href="#shop" data-t="toc_shop">Shop floor</a>
+            <a href="#people" data-t="toc_people">People</a>
+            <a href="#site" data-t="toc_site">Packing and site</a>
+            <a href="#reports" data-t="toc_reports">Reports</a>
+            <a href="#modules" data-t="toc_modules">Everything in it</a>
+        </nav>
+
+        <!-- Everyone on their own device: drawn by crew.js -->
+        <section class="part team" id="devices">
+            <div class="head">
+                <div><h2 data-t="dv_h">The shop, the site and the manager look at the same project.</h2></div>
+                <div><p data-t="dv_p">The projects stay on one computer. Phones, tablets and other PCs join it, and everyone enters their own work on their own device. Follow one beam from the saw to its place on site.</p></div>
+            </div>
+            <div class="crew" id="crew" data-step="0">
+                <div class="c-stage">
+                    <div class="c-say"><h3 id="c-who"></h3><p id="c-what"></p></div>
+                    <div class="c-view" role="img" data-t-label="c_view" aria-label="A model of a steel shop and a building site. One beam is cut, coped, fitted, welded, driven to the site and lifted into place."></div>
+                    <div class="c-dev"><div class="c-kit">
+                        <div class="d d-pc"><div class="scr" id="c-pc"></div></div>
+                        <div class="d d-tab"><div class="scr"><div id="c-card"></div><div class="ifc"><p data-t="c_drag">Drag to turn, tap a piece</p><b hidden></b></div></div></div>
+                        <div class="d d-bo"><div class="scr" id="c-boss"></div></div>
+                        <div class="d d-ph"><div class="scr" id="c-phone"></div></div>
+                    </div></div>
+                </div>
+                <div class="c-foot"><ol class="c-rail"><li><button type="button" data-go="0"><span></span></button></li><li><button type="button" data-go="1"><span></span></button></li><li><button type="button" data-go="2"><span></span></button></li><li><button type="button" data-go="3"><span></span></button></li><li><button type="button" data-go="4"><span></span></button></li><li><button type="button" data-go="5"><span></span></button></li><li><button type="button" data-go="6"><span></span></button></li></ol><button type="button" class="link" id="c-play"></button></div>
+            </div>
+            <div class="dev">
+                <div>
+                    <h3 data-t="dv_h3">You decide what each device may do</h3>
+                    <ul class="roles">
+                        <li><b data-t="r1">Manager</b> <span data-t="r1p">Sees cutting, fabrication, the 3D model, attendance, pay and reports. Changes nothing.</span></li>
+                        <li><b data-t="r2">Worker</b> <span data-t="r2p">Enters cutting, shop and site work, and marks pieces in the 3D model.</span></li>
+                        <li><b data-t="r3">Full access</b> <span data-t="r3p">Does everything, plans and prices included.</span></li>
+                    </ul>
+                    <p data-t="dv_p3">These are starting points. Every permission can also be set device by device.</p>
+                </div>
+                <dl class="facts one">
+                <div><dt data-t="dq1">Paired with a QR code</dt><dd data-t="dq1p">An Android phone or tablet scans the code on the screen. Nothing opens until you approve the device.</dd></div>
+                <div><dt data-t="dq2">Other computers, too</dt><dd data-t="dq2p">Copy the code as text and paste it into TLI on another Windows PC.</dd></div>
+                <div><dt data-t="dq3">In the shop or away from it</dt><dd data-t="dq3p">Devices join over the shop’s own network or from outside.</dd></div>
+                <div><dt data-t="dq4">With nobody at the desk</dt><dd data-t="dq4p">TLI can start with Windows and wait in the background, so the phones keep working.</dd></div>
+            </dl>
+            </div>
+        </section>
+
+        <!-- Intake -->
+        <section class="part paper" id="model">
+            <div class="head">
+                <div><h2 data-t="in_h">Open the model folder. The rest fills itself in.</h2></div>
+                <div><p data-t="in_p">TLI finds the IFC file and the part lists in your Tekla project. Plates, profiles, bolts and paint areas are sorted and counted before anyone types a number.</p></div>
+            </div>
+            <figure class="win " style="--at:58% 50%">
+                <a href="../assets/images/tli-steel-inspector/viewer.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/viewer.webp" width="2000" height="1250" loading="lazy" data-t-alt="in_alt" alt="The 3D viewer with the hall coloured by stage and a list of eleven stages with piece counts"></a>
+                <figcaption data-t="in_c">The hall above, in the program’s own 3D viewer, coloured by stage.</figcaption>
+            </figure>
+            <dl class="facts">
+                <div><dt data-t="in1">All your projects in one place</dt><dd data-t="in1p">Show TLI your main folder once. It lists every Tekla project inside, keeps active and completed ones apart, and finds any of them by name.</dd></div>
+                <div><dt data-t="in2">What it reads</dt><dd data-t="in2p">The IFC model, and the part, assembly and assembly-part lists as .xsr, .rpt, .txt or .csv.</dd></div>
+                <div><dt data-t="in3">What comes with the model</dt><dd data-t="in3p">Marks, profiles, grades, lengths, weights, surface areas, bolts, grid axes and levels.</dd></div>
+                <div><dt data-t="in4">Where it’s kept</dt><dd data-t="in4p">Your records are saved in the project’s own folder, on your own computer.</dd></div>
+            </dl>
+        </section>
+
+        <!-- The program's project page: click a box and its screen opens -->
+        <section class="part shade" id="project">
+            <div class="head">
+                <div><h2 data-t="hub_h">One page for the whole project.</h2></div>
+                <div><p data-t="hub_p">Open a project and everything you can do with it is on this page. The model and the reports are at the top, quantities and costs in the middle, production and site at the bottom.</p></div>
+            </div>
+            <div class="try hub">
+                <div class="desk-box">
+                    <div class="desk" id="desk">
+                        <img class="home" src="../assets/images/tli-steel-inspector/project.webp" width="2000" height="1300" loading="lazy" data-t-alt="hub_alt" alt="The project page of the program: the 3D model of the sample hall, the reports, the screens for quantities and costs, and those for production and site">
+                        <img class="room" id="desk-view" alt="">
+                        <button type="button" class="hole" tabindex="-1" style="left:1.68%;top:10.73%;width:47.73%;height:25.2%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:50.59%;top:10.73%;width:23.36%;height:25.2%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:74.96%;top:10.73%;width:23.36%;height:25.2%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:1.68%;top:41.37%;width:18.53%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:21.18%;top:41.37%;width:18.53%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:40.71%;top:41.37%;width:18.57%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:60.29%;top:41.37%;width:18.53%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:79.79%;top:41.37%;width:18.53%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:1.68%;top:71.49%;width:18.53%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:21.18%;top:71.49%;width:18.53%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:40.71%;top:71.49%;width:18.57%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:60.29%;top:71.49%;width:18.53%;height:24.63%"></button>
+                        <button type="button" class="hole" tabindex="-1" style="left:79.79%;top:71.49%;width:18.53%;height:24.63%"></button>
+                    </div>
+                    <p class="cap"><span class="note" data-t="hub_cap">The project page of the sample hall, straight from the program. Click a box.</span> <button class="link" type="button" id="desk-back" data-t="hub_back" disabled>Back to the project page</button></p>
+                </div>
+                <div class="hub-list" id="hub-list">
+                    <h3 data-t="hub_g1">Model and reports</h3>
+                    <ul>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/viewer.webp" data-at="58% 50%"><i></i><b data-t="hub_1">3D model viewer</b></button>
+                            <div hidden><p data-t="hub_1p">Open the IFC model, look at any piece, cut a section, measure, and give pieces their stage by right click.</p><a href="#viewer" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/report.webp" data-at="60% 60%"><i></i><b data-t="hub_2">Progress report</b></button>
+                            <div hidden><p data-t="hub_2p">Tonnes and pieces day by day, how far the work has come and who did how much.</p><a href="#reports" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false"><i></i><b data-t="hub_3">About the project</b></button>
+                            <div hidden><p data-t="hub_3p">The project’s details, total tonnage and quantities in one document.</p><em data-t="later">In development</em></div></li>
+                    </ul>
+                    <h3 data-t="hub_g2">Quantities and costs</h3>
+                    <ul>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/plates.webp" data-at="78% 50%"><i>01</i><b data-t="hub_4">Plate nesting</b></button>
+                            <div hidden><p data-t="hub_4p">Every plate in the model, grouped by thickness and laid out on sheets, with the waste and what it costs.</p><a href="#plates" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/methods.webp" data-at="30% 20%"><i>02</i><b data-t="hub_5">Cutting plan</b></button>
+                            <div hidden><p data-t="hub_5p">Profiles planned on 6 m, 12 m or your own bar lengths. Compare the methods and choose the plan the shop will cut.</p><a href="#cutting" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/bolts.webp" data-at="0% 30%"><i>03</i><b data-t="hub_6">Bolts</b></button>
+                            <div hidden><p data-t="hub_6p">Bolts, washers and nuts from the model, counted by size, with spares added for the site.</p><a href="#prices" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/paint.webp" data-at="100% 30%"><i>04</i><b data-t="hub_7">Paint</b></button>
+                            <div hidden><p data-t="hub_7p">Give each mark its paint system and see the area, the litres and the cost.</p><a href="#prices" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false"><i>05</i><b data-t="hub_8">Quote</b></button>
+                            <div hidden><p data-t="hub_8p">Steel, plates, bolts, paint and labour brought into one offer.</p><em data-t="later">In development</em></div></li>
+                    </ul>
+                    <h3 data-t="hub_g3">Production, shipping and site</h3>
+                    <ul>
+                        <li><button type="button" aria-expanded="false"><i>06</i><b data-t="hub_9">Plate cutting records</b></button>
+                            <div hidden><p data-t="hub_9p">Heat and lot numbers, the sheets cut and the offcuts.</p><em data-t="later">In development</em></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/cut-entry.webp" data-at="0% 22%"><i>07</i><b data-t="hub_10">Profile cutting records</b></button>
+                            <div hidden><p data-t="hub_10p">The saw operator ticks off each bar as it’s cut. Spliced parts have a page of their own.</p><a href="#cutting" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/parts.webp" data-at="30% 30%"><i>08</i><b data-t="hub_11">Single parts</b></button>
+                            <div hidden><p data-t="hub_11p">Every profile and plate on its way through cutting, coping and drilling, with who did it.</p><a href="#shop" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/shop.webp" data-at="30% 30%"><i>09</i><b data-t="hub_12">Fabrication</b></button>
+                            <div hidden><p data-t="hub_12p">The assemblies from the drawing to the last coat: fit-up, welding, cleaning, blasting and paint.</p><a href="#shop" data-t="hub_see">More about it below</a></div></li>
+                        <li><button type="button" aria-expanded="false" data-pic="../assets/images/tli-steel-inspector/site.webp" data-at="30% 30%"><i>10</i><b data-t="hub_13">Shipping and site</b></button>
+                            <div hidden><p data-t="hub_13p">What is packed, shipped and erected, and which pieces have a problem.</p><a href="#site" data-t="hub_see">More about it below</a></div></li>
+                    </ul>
+                </div>
+            </div>
+            <dl class="facts three">
+                <div><dt data-t="hu1">Each box says if it’s ready</dt><dd data-t="hu1p">Green means the file it works from is in the project folder. If one is missing, the box says which.</dd></div>
+                <div><dt data-t="hu2">The cover is your own model</dt><dd data-t="hu2p">The picture is made by itself the first time you open the 3D model.</dd></div>
+                <div><dt data-t="hu3">Always one step away</dt><dd data-t="hu3p">Every screen has a button at the top left that brings you back here.</dd></div>
+            </dl>
+        </section>
+
+        <!-- Tracking on the 3D model -->
+        <section class="part" id="viewer">
+            <div class="head">
+                <div><h2 data-t="vw_h">Right-click a piece and give its stage.</h2></div>
+                <div><p data-t="vw_p">The day’s work goes in on the model. Pick one piece or a hundred, right-click and tick the stage. The list at the side changes at the same moment.</p></div>
+            </div>
+            <figure class="win " style="--at:34% 30%">
+                <a href="../assets/images/tli-steel-inspector/status.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/status.webp" width="2000" height="1250" loading="lazy" data-t-alt="vw_alt" alt="A crane beam selected in the 3D model: its card on the left, the stage menu in the middle and the tracking list open on the right"></a>
+                <figcaption data-t="vw_c">Crane beam VK1: its card, the stage menu and the tracking list, all at once.</figcaption>
+            </figure>
+            <dl class="facts">
+                <div><dt data-t="vw1">Right-click menu</dt><dd data-t="vw1p">Shop stage, site status, paint, your own colour, a note. Select every piece with the same mark, show all pieces at the same stage, show only this one, grey out the rest, or hide it.</dd></div>
+                <div><dt data-t="vw2">A list that slides out like Excel</dt><dd data-t="vw2p">Filter and sort every column, choose which columns you see and in what order, count piece by piece or by mark. Pick a row and the piece is selected in the model.</dd></div>
+                <div><dt data-t="vw3">Colour with a meaning</dt><dd data-t="vw3p">Colour the model by stage, by paint system or by Tekla class, or give a piece a colour of your own.</dd></div>
+                <div><dt data-t="vw4">Filters you can save</dt><dd data-t="vw4p">By element type, by Tekla phase, or by rules you put together from category, property, condition and value.</dd></div>
+                <div><dt data-t="vw5">Sections</dt><dd data-t="vw5p">Cut the model with a plane or a box, or straight along a grid axis or a level.</dd></div>
+                <div><dt data-t="vw6">Measuring</dt><dd data-t="vw6p">Distance with ΔX, ΔY and ΔZ, horizontal, vertical, angle, bolt spacing and the position of a part. It snaps to corners and edges.</dd></div>
+                <div><dt data-t="vw7">Piece card</dt><dd data-t="vw7p">Mark, profile, grade, length, size, levels, surface area, weight and the list of parts in the assembly.</dd></div>
+                <div><dt data-t="vw8">Notes</dt><dd data-t="vw8p">Write a note on a piece and it stays with it, in the model and in the list.</dd></div>
+            </dl>
+        </section>
+
+        <!-- The customer's code: try it. Not in the program yet, so it is marked as in development -->
+        <section class="part shade" id="customer">
+            <div class="head">
+                <div><h2 data-t="cu_h">Give your customer a code. They follow the job themselves.</h2></div>
+                <div><p data-t="cu_p">They type it on our web page, on a phone, a tablet or a computer, and see how far their building has come. You choose what they see.</p></div>
+            </div>
+            <p class="not-yet" data-t="cu_soon">In development. Here you can try how it will work, with the sample hall.</p>
+            <div class="try share">
+                <div class="give">
+                    <h3 data-t="cu_you">Your side</h3>
+                    <p class="cap"><span data-t="cu_for">Code for this project</span></p>
+                    <output id="cu-code">K7MR-42PX</output>
+                    <div class="acts"><button type="button" class="btn dark" id="cu-send" data-t="cu_send">Send it to the customer</button><button type="button" class="link" id="cu-new" data-t="cu_new">New code</button></div>
+                    <fieldset>
+                        <legend data-t="cu_see">What the customer sees</legend>
+                        <label class="sw"><input type="checkbox" data-see="model" checked><span data-t="cu_model">The 3D model</span></label>
+                        <label class="sw"><input type="checkbox" data-see="tons" checked><span data-t="cu_tons">Tonnes at each stage</span></label>
+                        <label class="sw"><input type="checkbox" data-see="ship" checked><span data-t="cu_ship">Deliveries</span></label>
+                        <label class="sw"><input type="checkbox" data-see="week" checked><span data-t="cu_week">The short weekly report</span></label>
+                    </fieldset>
+                    <label class="fld"><span data-t="cu_firm">Your company</span><input type="text" id="cu-firm" maxlength="28" autocomplete="off"></label>
+                    <label class="fld"><span data-t="cu_note">A note for the customer</span><textarea id="cu-note" rows="3" maxlength="140"></textarea></label>
+                    <p class="note" id="cu-say" role="status"></p>
+                    <p class="note" data-t="cu_never">Never shown: prices, the names of your workers, their pay, or waste.</p>
+                </div>
+                <div class="see">
+                    <div class="see-top">
+                        <h3 data-t="cu_they">The customer’s side</h3>
+                        <div class="seg" role="group" data-t-label="cu_dev" aria-label="The customer’s device">
+                            <button type="button" data-dev="ph" aria-pressed="false" data-t="cu_ph">Phone</button>
+                            <button type="button" data-dev="tb" aria-pressed="false" data-t="cu_tb">Tablet</button>
+                            <button type="button" data-dev="big" aria-pressed="true" data-t="cu_pc">Computer</button>
+                        </div>
+                    </div>
+                    <div class="gadget big" id="cu-gadget">
+                        <div class="pg" id="cu-page" tabindex="0" role="region" data-t-label="cu_they" aria-label="The customer’s side">
+                            <form class="code-ask" id="cu-form" novalidate>
+                                <img src="../assets/images/brand/mark.svg" alt="" width="40" height="44">
+                                <label for="cu-in" data-t="cu_ask">Type your project code</label>
+                                <input id="cu-in" type="text" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" aria-describedby="cu-bad">
+                                <button class="btn dark" data-t="cu_go">Show my project</button>
+                                <p id="cu-bad" role="alert"></p>
+                                <p class="note" data-t="cu_from">The company doing your job gives you the code.</p>
+                            </form>
+                            <div class="job" id="cu-job" hidden>
+                                <div class="job-top"><b id="cu-by"></b><button type="button" class="link" id="cu-out" data-t="cu_out">Another code</button></div>
+                                <div class="job-name"><h4 data-t="cu_job">Sample Steel Hall</h4><p id="cu-size"></p></div>
+                                <p class="job-note" id="cu-msg"></p>
+                                <div class="job-now">
+                                    <div class="job-num">
+                                        <p class="pct"><b id="cu-pct"></b> <span data-t="cu_up">erected</span></p>
+                                        <div class="strip" id="cu-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                                        <dl id="cu-tons"></dl>
+                                        <p class="since" id="cu-since"></p>
+                                    </div>
+                                    <div class="job-hall" data-of="model"><canvas id="cu-hall" role="img"></canvas><p class="note" data-t="cu_drag">Drag to turn the hall.</p></div>
+                                </div>
+                                <div class="job-more">
+                                    <div data-of="ship"><h5 data-t="cu_ship_h">Deliveries</h5><ul id="cu-ship"></ul></div>
+                                    <div data-of="week"><h5 data-t="cu_week_h">Tonnes erected each week</h5><ol class="wk" id="cu-week"></ol><p class="note" id="cu-week-p"></p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <dl class="facts">
+                <div><dt data-t="cf1">While you quote</dt><dd data-t="cf1p">Open a sample project for the customer in the first meeting. They see how they will follow the job before they sign.</dd></div>
+                <div><dt data-t="cf2">Fewer calls</dt><dd data-t="cf2p">“How far is my job?” The answer is on their phone, day or night.</dd></div>
+                <div><dt data-t="cf3">Nothing to install</dt><dd data-t="cf3p">No app and no account. A browser and the code are enough.</dd></div>
+                <div><dt data-t="cf4">One code, one project</dt><dd data-t="cf4p">A customer sees only their own job, not your other projects.</dd></div>
+                <div><dt data-t="cf5">Close it when you like</dt><dd data-t="cf5p">Make a new code and the old one stops working at once. A code can also have an end date.</dd></div>
+                <div><dt data-t="cf6">Looking only</dt><dd data-t="cf6p">The customer can’t change a record. What they see comes from the stages your shop has already entered.</dd></div>
+            </dl>
+        </section>
+
+        <!-- Operations: try it -->
+        <section class="part paper" id="operations">
+            <div class="head">
+                <div><h2 data-t="op_h">Set the operations up your way.</h2></div>
+                <div><p data-t="op_p">Every shop works in its own order. Add an operation, take out the ones you don’t use, rename them, colour them and drag them into place. The shop list, the 3D menu and the reports follow.</p></div>
+            </div>
+            <div class="try ops">
+                <div class="ops-set">
+                    <div class="seg" role="group" data-t-label="op_which" aria-label="Which list">
+                        <button type="button" data-ops="part" aria-pressed="false" data-t="op_part">Single parts</button>
+                        <button type="button" data-ops="asm" aria-pressed="true" data-t="op_asm">Assemblies</button>
+                        <button type="button" data-ops="site" aria-pressed="false" data-t="op_site">Shipping and site</button>
+                    </div>
+                    <ul id="ops-list"></ul>
+                    <form id="ops-add">
+                        <input id="ops-new" type="text" maxlength="22" autocomplete="off" data-t-label="op_new" aria-label="Name of a new operation" data-t-ph="op_ph" placeholder="Galvanising">
+                        <button class="btn dark" data-t="op_add">Add</button>
+                    </form>
+                    <p class="note" id="ops-note" hidden></p>
+                </div>
+                <div class="ops-see">
+                    <p class="cap"><b data-t="op_see">Your shop list</b> <button class="link" type="button" id="ops-reset" data-t="op_reset">Back to the defaults</button></p>
+                    <div class="sheet"><table id="ops-table"></table></div>
+                    <p class="note" data-t="op_hint">Try it: drag a row, change a name or a colour, remove one or add your own.</p>
+                </div>
+            </div>
+            <dl class="facts three">
+                <div><dt data-t="op1">Three separate lists</dt><dd data-t="op1p">Single parts, assemblies, and shipping and site are each set up on their own.</dd></div>
+                <div><dt data-t="op2">Icons and colours</dt><dd data-t="op2p">157 icons to search through and any colour you like.</dd></div>
+                <div><dt data-t="op3">Nothing is lost</dt><dd data-t="op3p">Undo takes back the last change. One click brings the defaults back.</dd></div>
+            </dl>
+        </section>
+
+        <!-- Cutting: the methods run in the page -->
+        <section class="part shade" id="cutting">
+            <div class="head">
+                <div><h2 data-t="cut_h">Less steel in the scrap bin.</h2></div>
+                <div><p data-t="cut_p">The program runs 19 cutting methods on every profile and puts the results side by side. Five of them run right here. Change the parts, the bars or the rules and watch the bars fill up again.</p></div>
+            </div>
+            <div class="try bench">
+                <div class="rules">
+                    <div>
+                        <h3 data-t="cut_stock">Bar length</h3>
+                        <div class="seg" role="group" data-t-label="cut_stock2" aria-label="Bar length">
+                            <button type="button" data-stock="6000" aria-pressed="false">6 m</button>
+                            <button type="button" data-stock="12000" aria-pressed="true">12 m</button>
+                            <button type="button" data-stock="both" aria-pressed="false">6 + 12 m</button>
+                            <button type="button" data-stock="own" aria-pressed="false" data-t="cut_own">Your own</button>
+                        </div>
+                        <div id="own-box" hidden>
+                            <ul id="own-list"></ul>
+                            <button class="link" type="button" id="own-add" data-t="cut_ownadd">Add a bar length</button>
+                            <p class="note" data-t="cut_ownhint">Leave the quantity empty if you have plenty.</p>
+                        </div>
+                    </div>
+                    <div class="rule" role="group" data-t-label="cut_sp" aria-label="Splice long parts">
+                        <label class="sw"><input type="checkbox" id="sp-on" checked> <span data-t="cut_sp">Splice long parts</span></label>
+                        <label><span data-t="cut_spmin">Shortest piece, mm</span> <input id="sp-min" type="number" min="100" max="6000" step="100" value="1000" inputmode="numeric"></label>
+                        <label><span data-t="cut_spmax">Splices in one part, at most</span> <input id="sp-max" type="number" min="1" max="5" value="1" inputmode="numeric"></label>
+                    </div>
+                    <div class="rule" role="group" data-t-label="cut_bu" aria-label="Cut in bundles">
+                        <label class="sw"><input type="checkbox" id="bu-on" checked> <span data-t="cut_bu">Cut in bundles</span></label>
+                        <label><span data-t="cut_bumax">Bars in one bundle, at most</span> <select id="bu-max"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></label>
+                    </div>
+                </div>
+                <div class="b-in">
+                    <h3 data-t="cut_parts">Parts to cut</h3>
+                    <ul id="cut-list"></ul>
+                    <button class="link" type="button" id="cut-add" data-t="cut_add">Add a length</button>
+                    <label class="kerf"><span data-t="cut_kerf">Saw cut</span> <input id="kerf" type="number" min="0" max="20" value="3" inputmode="numeric"> mm</label>
+                </div>
+                <div class="b-out">
+                    <div class="tally">
+                        <p><b id="t-bars">0</b> <span data-t="cut_bars">bars</span></p>
+                        <p><b id="t-scrap">0</b> <span data-t="cut_scrap">left over</span></p>
+                        <p><b id="t-waste">0</b> <span data-t="cut_waste">waste</span></p>
+                        <p><b id="t-welds">0</b> <span data-t="cut_welds">splices</span></p>
+                        <p><b id="t-runs">0</b> <span data-t="cut_runs">runs of the saw</span></p>
+                    </div>
+                    <p class="err" id="cut-msg" role="status"></p>
+                    <div class="rack" id="rack" role="img" aria-label=""></div>
+                    <p class="note" id="cut-note"></p>
+                    <div class="board">
+                        <div class="b-top"><span data-t="cut_m">Method</span><span data-t="cut_b">Bars</span><span data-t="cut_w">Waste</span><span data-t="cut_r">Runs</span><span data-t="cut_l">Longest offcut</span></div>
+                        <button type="button" id="m-list" aria-pressed="false" disabled><b data-t="m-list">In the order of the list</b><span></span><span></span><span></span><span></span></button>
+                        <button type="button" id="m-ffd" aria-pressed="false" disabled><b data-t="m-ffd">First fit, longest first</b><span></span><span></span><span></span><span></span></button>
+                        <button type="button" id="m-wfd" aria-pressed="false" disabled><b data-t="m-wfd">Worst fit</b><span></span><span></span><span></span><span></span></button>
+                        <button type="button" id="m-bfd" aria-pressed="false" disabled><b data-t="m-bfd">Best fit</b><span></span><span></span><span></span><span></span></button>
+                        <button type="button" id="m-dp" aria-pressed="false" disabled><b data-t="m-dp">Knapsack</b><span></span><span></span><span></span><span></span></button>
+                        <button type="button" id="m-lns" aria-pressed="false" disabled><b data-t="m-lns">Large neighbourhood search</b><span></span><span></span><span></span><span></span></button>
+                    </div>
+                    <p class="cap"><span class="note" data-t="cut_tip">Click a method to see its plan. The best one uses the least steel; if two are equal, the one with fewer runs of the saw wins.</span> <button class="link" type="button" id="again" data-t="cut_again">Run them again</button></p>
+                </div>
+            </div>
+            <figure class="win " style="--at:30% 20%">
+                <a href="../assets/images/tli-steel-inspector/methods.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/methods.webp" width="2000" height="1250" loading="lazy" data-t-alt="me_alt" alt="The cutting plan screen: profiles on the left, one result per method on the right with bars, waste and yield"></a>
+                <figcaption data-t="me_c">The same comparison in the program, for the HEA200 profiles of the sample hall.</figcaption>
+            </figure>
+            <dl class="facts">
+                <div><dt data-t="cu1">Stock you really have</dt><dd data-t="cu1p">6 m, 12 m or any length, each with its own quantity. The program works out the fewest bars that will do.</dd></div>
+                <div><dt data-t="cu2">All profiles in one go</dt><dd data-t="cu2p">Set the rules once and every profile is planned. The sample hall’s nine profiles took 1.3 seconds.</dd></div>
+                <div><dt data-t="cu3">Splices</dt><dd data-t="cu3p">Let long parts be made from two pieces. You set the shortest piece and how many splices a part may have.</dd></div>
+                <div><dt data-t="cu4">Bundle cutting</dt><dd data-t="cu4p">Cut 2 to 10 bars together wherever the same pattern repeats.</dd></div>
+                <div><dt data-t="cu5">Urgent parts first</dt><dd data-t="cu5p">Pick the parts the shop needs first, or paste their list. They get cut first.</dd></div>
+                <div><dt data-t="cu6">Choose by what matters</dt><dd data-t="cu6p">Sort the results by least waste, fewest bars, best yield, fewest splices or bundles.</dd></div>
+                <div><dt data-t="cu7">Sheets for the saw</dt><dd data-t="cu7p">Excel with one A4 page per profile, in four looks. Look the plan over in 2D or 3D first.</dd></div>
+                <div><dt data-t="cu8">Mitred ends</dt><dd data-t="cu8p">Nesting that takes the end angles from the IFC is still in development.</dd></div>
+            </dl>
+            <figure class="win " style="--at:0% 60%">
+                <a href="../assets/images/tli-steel-inspector/cut-log.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/cut-log.webp" width="2000" height="646" loading="lazy" data-t-alt="cl_alt" alt="Cutting records for four bars: three ticked off as cut with the name of the operator, one still waiting"></a>
+                <figcaption data-t="cl_c">The saw operator’s page. Tick a bar or a single part, with the date, the name and overtime. Splices are ticked off once they’re welded.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Plates -->
+        <section class="part paper" id="plates">
+            <div class="head">
+                <div><h2 data-t="pl_h">Plates laid out, ready for the machine.</h2></div>
+                <div><p data-t="pl_p">TLI groups the plates by thickness and tries 32 layouts for each. Choose the sheet yourself, or let it mix sheet sizes for the least waste.</p></div>
+            </div>
+            <figure class="win " style="--at:78% 50%">
+                <a href="../assets/images/tli-steel-inspector/plates.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/plates.webp" width="2000" height="1250" loading="lazy" data-t-alt="pl_alt" alt="Plate layouts for four thicknesses with the reusable offcuts marked in green"></a>
+                <figcaption data-t="pl_c">All 140 plates of the hall on four sheets. Offcuts worth keeping are marked in green, with their size.</figcaption>
+            </figure>
+            <dl class="facts">
+                <div><dt data-t="pl1">Sheet sizes</dt><dd data-t="pl1p">Nine standard sizes and any size of your own, set for each thickness.</dd></div>
+                <div><dt data-t="pl2">Sheets you already have</dt><dd data-t="pl2p">Enter the sheets and leftovers in your yard and they take part in the plan.</dd></div>
+                <div><dt data-t="pl3">DXF for the machine</dt><dd data-t="pl3p">Drawn 1:1 in millimetres on separate layers, for AutoCAD and CNC cutting.</dd></div>
+                <div><dt data-t="pl4">Gap and edge</dt><dd data-t="pl4p">Set the gap between plates and the margin at the edge of the sheet.</dd></div>
+                <div><dt data-t="pl5">Holes</dt><dd data-t="pl5p">Hole information for every plate, and a tool to measure where holes and bolts sit.</dd></div>
+                <div><dt data-t="pl6">Checked against the model</dt><dd data-t="pl6p">Compares the part list with the IFC and shows what’s extra and what’s missing.</dd></div>
+                <div><dt data-t="pl7">Show in the model</dt><dd data-t="pl7p">Right-click a plate and the 3D model opens on that very plate. With several selected, it shows them all.</dd></div>
+                <div><dt data-t="pl8">All with the same mark</dt><dd data-t="pl8p">The same menu selects every plate with that mark, or moves in on the one you clicked.</dd></div>
+            </dl>
+        </section>
+
+        <!-- Prices, each on its own page -->
+        <section class="part" id="prices">
+            <div class="head">
+                <div><h2 data-t="pr_h">Every price has its own page.</h2></div>
+                <div><p data-t="pr_p">Profiles, plates, bolts and paint are priced separately. Prices stay with the date you entered them and are ready in your next project.</p></div>
+            </div>
+            <div class="price">
+                <div class="text">
+                    <h3 data-t="pr_a">Profiles</h3>
+                    <p data-t="pr_a1">By the metre or by the bar, in ₺, $ or €, with or without VAT. Fill many rows at once, or list only the profiles that still have no price.</p>
+                    <p data-t="pr_a2">You get the cost of the parts, the cost of the waste and the total for each profile.</p>
+                </div>
+                <figure class="win " style="--at:40% 60%">
+                <a href="../assets/images/tli-steel-inspector/price-profile.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/price-profile.webp" width="2000" height="1177" loading="lazy" data-t-alt="pra_alt" alt="The profile price page: nine profiles with bar length, price per metre, VAT and the date of the price"></a>
+            </figure>
+            </div>
+            <div class="price">
+                <div class="text">
+                    <h3 data-t="pr_b">Plates</h3>
+                    <p data-t="pr_b1">By the kilo or by the whole sheet, for every thickness and every size. One click copies a thickness to the others.</p>
+                    <p data-t="pr_b2">You get a cost report that follows the layout you chose.</p>
+                </div>
+                <figure class="win " style="--at:0% 60%">
+                <a href="../assets/images/tli-steel-inspector/price-plate.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/price-plate.webp" width="1600" height="1098" loading="lazy" data-t-alt="prb_alt" alt="Sheet size and price settings for 10 mm plate, with a price per kilo for each sheet size"></a>
+            </figure>
+            </div>
+            <div class="price">
+                <div class="text">
+                    <h3 data-t="pr_c">Bolts</h3>
+                    <p data-t="pr_c1">Bolts, washers and nuts are counted from the model by size and standard. Price them by the piece or by the kilo, one by one or all together.</p>
+                    <p data-t="pr_c2">Add an allowance for the site: overall, by type or by row. You get quantity, weight and cost, in Excel too.</p>
+                </div>
+                <figure class="win " style="--at:0% 40%">
+                <a href="../assets/images/tli-steel-inspector/price-bolt.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/price-bolt.webp" width="2000" height="1250" loading="lazy" data-t-alt="prc_alt" alt="The bolt price page: seven bolts, four washers and four nuts with quantity, weight, unit price and total"></a>
+            </figure>
+            </div>
+            <div class="price paint">
+                <div class="text">
+                    <h3 data-t="pr_d">Paint</h3>
+                    <p data-t="pr_d1">Keep a catalogue of your paints: price per litre, kilo or m², solids, density and loss. Then stack them into systems, coat by coat, with blasting and labour. Here’s one to play with.</p>
+                    <ol id="coats"></ol>
+                    <button class="link" type="button" id="coat-add" data-t="pr_add">Add a coat</button>
+                </div>
+                <div class="skin">
+                    <div id="coat-bar" aria-hidden="true"></div>
+                    <dl>
+                        <div><dt data-t="pr_um">Total thickness</dt><dd id="p-um"></dd></div>
+                        <div><dt data-t="pr_lt">Paint per m²</dt><dd id="p-lt"></dd></div>
+                        <div><dt data-t="pr_tl">Cost per m²</dt><dd id="p-tl"></dd></div>
+                        <div class="big"><dt data-t="pr_all">For the sample hall, 1,168 m²</dt><dd><span id="p-all"></span> <span id="p-sum"></span></dd></div>
+                    </dl>
+                    <p class="note" data-t="pr_note">Sample prices. The cost includes 45 ₺ per m² for blasting and labour.</p>
+                </div>
+            </div>
+            <dl class="facts three">
+                <div><dt data-t="pn1">Paint by right click</dt><dd data-t="pn1p">Give marks their paint system from the list or the 3D model, then colour the model by paint.</dd></div>
+                <div><dt data-t="pn2">Order list for paint</dt><dd data-t="pn2p">Litres and kilos to buy for each paint and colour, loss included.</dd></div>
+                <div><dt data-t="pn3">Cost, cut any way</dt><dd data-t="pn3p">By paint system, by mark group or by mark, with Excel for each.</dd></div>
+            </dl>
+            <figure class="win " style="--at:0% 0%">
+                <a href="../assets/images/tli-steel-inspector/cost.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/cost.webp" width="2000" height="1146" loading="lazy" data-t-alt="co_alt" alt="The cost page: totals with and without VAT, cost of the parts and of the waste, then one row for each profile"></a>
+                <figcaption data-t="co_c">What comes out: total, net and waste cost for the nine profiles of the sample hall. The prices are examples.</figcaption>
+            </figure>
+        </section>
+
+        <!-- Shop floor -->
+        <section class="part paper" id="shop">
+            <div class="head">
+                <div><h2 data-t="shop_h">Every stage, with a name and a date.</h2></div>
+                <div><p data-t="shop_p">Drawing, fit-up, welding, cleaning, blasting, paint. Tick a piece off and TLI records who did it and when.</p></div>
+            </div>
+            <figure class="win " style="--at:0% 0%">
+                <a href="../assets/images/tli-steel-inspector/shop.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/shop.webp" width="2000" height="1250" loading="lazy" data-t-alt="shop_alt" alt="The fabrication list: marks in rows, stages in columns, with a tick and a count for each"></a>
+            </figure>
+            <div class="sub">
+                <h3 data-t="lk_h">Right-click a piece to see its history.</h3>
+                <p data-t="lk_p">Who made it, when they made it, and the piece itself in 3D. It works in fabrication, in single parts and in shipping. Plates have their own right-click menu.</p>
+            </div>
+            <div class="try look">
+                <div class="seg" role="group" data-t-label="lk_which" aria-label="Which page">
+                    <button type="button" data-look="shop" aria-pressed="true" data-t="lk_shop">Fabrication</button>
+                    <button type="button" data-look="parts" aria-pressed="false" data-t="lk_parts">Single parts</button>
+                    <button type="button" data-look="site" aria-pressed="false" data-t="lk_site">Shipping and site</button>
+                    <button type="button" data-look="plates" aria-pressed="false" data-t="lk_plates">Plates</button>
+                </div>
+                <ol id="look-list"></ol>
+                <div class="look-box">
+                    <div class="look-win" id="look-win"><a href="../assets/images/tli-steel-inspector/menu-shop.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/menu-shop.webp" width="2000" height="1250" loading="lazy" alt=""></a></div>
+                    <p class="note" data-t="lk_tip">Click a line of the menu in the picture, or a step in the list.</p>
+                </div>
+            </div>
+            <div class="sub">
+                <h3 data-t="q_h">Quick entry</h3>
+                <p data-t="q_p">Type or paste the marks, or read them with a barcode scanner. TLI finds the pieces, then asks which operation and who did it. Try it with the marks of the sample hall.</p>
+            </div>
+            <div class="try quick">
+                <div>
+                    <label class="cap" for="quick"><b data-t="q_1">Marks</b> <span class="note">KL1 KL2 MK1 MK2 AS1 KS1 VK1 KR1 CP1 CP2 RK1</span></label>
+                    <textarea id="quick" rows="4" spellcheck="false" autocomplete="off">KL2*2, MK1
+AS1*12
+VK1 4, KR1*3</textarea>
+                    <table id="quick-found"></table>
+                </div>
+                <div>
+                    <fieldset>
+                        <legend data-t="q_2">Which operation?</legend>
+                        <div class="picks">
+                            <label style="--c:#06b6d4"><input type="radio" name="q-op" value="fit"><span data-t="q_fit">Fit-up</span></label>
+                            <label style="--c:#a855f7"><input type="radio" name="q-op" value="weld" checked><span data-t="q_weld">Welding</span></label>
+                            <label style="--c:#ec4899"><input type="radio" name="q-op" value="blast"><span data-t="q_blast">Blasting</span></label>
+                            <label style="--c:#3b82f6"><input type="radio" name="q-op" value="paint"><span data-t="q_paint">Paint</span></label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-t="q_3">Who did it?</legend>
+                        <div class="picks" id="quick-crew"></div>
+                    </fieldset>
+                    <fieldset>
+                        <legend data-t="q_4">Hours</legend>
+                        <div class="picks">
+                            <label><input type="radio" name="q-time" checked><span data-t="q_n">Normal</span></label>
+                            <label><input type="radio" name="q-time" id="q-extra"><span data-t="q_e">Overtime</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="saved" aria-live="polite">
+                        <p id="quick-sum"></p>
+                        <div id="quick-out"></div>
+                    </div>
+                </div>
+            </div>
+            <dl class="facts">
+                <div><dt data-t="sh1">One by one or by mark</dt><dd data-t="sh1p">Follow the 84 purlins as 84 pieces, or as one line with a count.</dd></div>
+                <div><dt data-t="sh2">Tick many at once</dt><dd data-t="sh2p">Select rows, right-click, choose the stage. Clear dates or whole stages the same way.</dd></div>
+                <div><dt data-t="sh3">Any date</dt><dd data-t="sh3p">Today, a day you missed, or no date at all.</dd></div>
+                <div><dt data-t="sh4">Filters and columns</dt><dd data-t="sh4p">Filter each column, build an advanced filter, show only what you picked, choose the columns you need.</dd></div>
+                <div><dt data-t="sh5">From other pages, too</dt><dd data-t="sh5p">The About window also opens from paint, from the cutting records and from the 3D model.</dd></div>
+                <div><dt data-t="sh6">Problem pieces</dt><dd data-t="sh6p">Mark a piece as a problem and it stands out in the list and in the model.</dd></div>
+                <div><dt data-t="sh7">Undo</dt><dd data-t="sh7p">Undo and redo work here too, and a log file keeps what was changed.</dd></div>
+                <div><dt data-t="sh8">Hand it out</dt><dd data-t="sh8p">Excel, HTML, print, PDF and a tracking list for the shop.</dd></div>
+                <div><dt data-t="sh9">Single parts</dt><dd data-t="sh9p">Cutting, coping and drilling are followed part by part, on their own page.</dd></div>
+                <div><dt data-t="sh10">Saves by itself</dt><dd data-t="sh10p">There’s no save button to forget.</dd></div>
+            </dl>
+        </section>
+
+        <!-- People -->
+        <section class="part" id="people">
+            <div class="head">
+                <div><h2 data-t="pe_h">Who did what, who came in, what it cost.</h2></div>
+                <div><p data-t="pe_p">Tick a stage and TLI asks who did it. Pick two welders and the pieces and tonnes are split evenly between them. Attendance and pay use the same list of people.</p></div>
+            </div>
+            <figure class="win " style="--at:0% 20%">
+                <a href="../assets/images/tli-steel-inspector/workers.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/workers.webp" width="2000" height="1250" loading="lazy" data-t-alt="wo_alt" alt="Worker report: tonnes and pieces today for each person, their average, pay, and cost per kilo and per piece"></a>
+                <figcaption data-t="wo_c">What each person finished today, their average, and what a kilo of work cost. The people and the pay are made up for the sample.</figcaption>
+            </figure>
+            <div class="duo">
+                <figure class="win plain" style="--at:0% 0%">
+                <a href="../assets/images/tli-steel-inspector/who.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/who.webp" width="1144" height="956" loading="lazy" data-t-alt="wh_alt" alt="The question “welding, who did it?” with two of three welders chosen"></a>
+                <figcaption data-t="wh_c">Welding, who did it? Date, overtime and one or more names.</figcaption>
+            </figure>
+                <figure class="win " style="--at:0% 60%">
+                <a href="../assets/images/tli-steel-inspector/attendance.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/attendance.webp" width="2000" height="1250" loading="lazy" data-t-alt="at_alt" alt="Daily attendance for fourteen people with a reason beside each name"></a>
+                <figcaption data-t="at_c">Attendance for the day. Everyone still unmarked can be set to present in one click.</figcaption>
+            </figure>
+            </div>
+            <dl class="facts">
+                <div><dt data-t="pe1">Attendance</dt><dd data-t="pe1p">Present or absent, with a reason and a note: leave, sick, half day, late, overtime, on site. Copy the day before with one click.</dd></div>
+                <div><dt data-t="pe2">Pay</dt><dd data-t="pe2p">Monthly salary or daily wage. Absences are taken off and the net pay for the month is worked out.</dd></div>
+                <div><dt data-t="pe3">Cost per kilo</dt><dd data-t="pe3p">Pay and finished work side by side: what each person costs per kilo and per piece.</dd></div>
+                <div><dt data-t="pe4">Overtime</dt><dd data-t="pe4p">Work is entered as normal or overtime and stays apart in the reports.</dd></div>
+                <div><dt data-t="pe5">Crews and helpers</dt><dd data-t="pe5p">Assign people to operations and projects, with their helpers beside them.</dd></div>
+                <div><dt data-t="pe6">People who leave</dt><dd data-t="pe6p">From their last day they’re gone from new entries. Everything they did stays in the records.</dd></div>
+            </dl>
+        </section>
+
+        <!-- Packing, shipping and site -->
+        <section class="part paper pack" id="site">
+            <div class="text">
+                <h2 data-t="si_h">Packed, shipped, erected.</h2>
+                <p data-t="si_p">Put pieces into numbered packages with a name and a note. The weight adds up as you go, and one click shows the package in the 3D model.</p>
+                <dl class="facts one">
+                <div><dt data-t="si1">Loading</dt><dd data-t="si1p">Pick with Ctrl and Shift, add with Enter, move pieces between packages. Sizes and weights are in view before the truck arrives.</dd></div>
+                <div><dt data-t="si2">Nothing packed twice</dt><dd data-t="si2p">A piece belongs to one package. Hide the ones already packed and see what’s left.</dd></div>
+                <div><dt data-t="si3">After the gate</dt><dd data-t="si3p">With a subcontractor, shipped, erected, or a problem on site, each with its date.</dd></div>
+                <div><dt data-t="si4">Quick entry works here too</dt><dd data-t="si4p">Paste the delivery note into a package or give it all a site status.</dd></div>
+            </dl>
+            </div>
+            <figure class="win plain">
+                <a href="../assets/images/tli-steel-inspector/packages.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/packages.webp" width="1150" height="1350" loading="lazy" data-t-alt="si_alt" alt="Six packages of the sample hall with name, note, piece count and weight"></a>
+            </figure>
+        </section>
+
+        <!-- Reports -->
+        <section class="part" id="reports">
+            <div class="head">
+                <div><h2 data-t="rep_h">See how the job is really going.</h2></div>
+                <div><p data-t="rep_p">Daily tonnage, progress by stage and what each crew finished, for one project or for all of them. No one has to put a spreadsheet together first.</p></div>
+            </div>
+            <figure class="win " style="--at:0% 0%">
+                <a href="../assets/images/tli-steel-inspector/report.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/report.webp" width="2000" height="1250" loading="lazy" data-t-alt="rep_alt" alt="Progress report with daily tonnage, daily piece count and the cumulative curve"></a>
+                <figcaption data-t="rep_c">One project: tonnes and pieces per day, and the curve they add up to.</figcaption>
+            </figure>
+            <figure class="win " style="--at:0% 0%">
+                <a href="../assets/images/tli-steel-inspector/portfolio.webp" target="_blank" rel="noopener"><img src="../assets/images/tli-steel-inspector/portfolio.webp" width="2000" height="1250" loading="lazy" data-t-alt="po_alt" alt="Report for all projects over the last 30 days with totals and a ring of the work by stage"></a>
+                <figcaption data-t="po_c">All projects together: the last 30 days.</figcaption>
+            </figure>
+            <dl class="facts">
+                <div><dt data-t="re1">Six reports in one</dt><dd data-t="re1p">Cutting and drilling, fabrication, shipping and site, workers, attendance, and work done.</dd></div>
+                <div><dt data-t="re2">Any day you like</dt><dd data-t="re2p">Choose a date and see that day beside the one before it.</dd></div>
+                <div><dt data-t="re3">Tonnes or pieces</dt><dd data-t="re3p">One switch turns every chart and table over.</dd></div>
+                <div><dt data-t="re4">All projects</dt><dd data-t="re4p">The last 7, 30 or 365 days, or a number of days you type. Projects are compared and each crew’s share is shown.</dd></div>
+                <div><dt data-t="re5">Send it on</dt><dd data-t="re5p">Print, PDF, Excel, or an HTML file that opens in any browser. You choose which sections go in.</dd></div>
+                <div><dt data-t="re6">Hide what’s private</dt><dd data-t="re6p">Leave a worker out of the report before you share it.</dd></div>
+            </dl>
+        </section>
+
+        <!-- Everything, numbered as in the program -->
+        <section class="part shade" id="modules">
+            <h2 data-t="mod_h">Everything in it</h2>
+            <div class="mods">
+                <div>
+                    <h3 data-t="mod_a">Before production</h3>
+                    <ol>
+                        <li><i>01</i><div><b data-t="m1">Plate nesting</b><span data-t="m1p">Groups by thickness, 32 layout methods, nine standard sheets and your own, mixed sheet sizes, stock and leftovers, gap and edge margin, hole information, 2D and 3D views, DXF, Excel, cost report, part list checked against the IFC, Show in model by right click.</span></div></li>
+                        <li><i>02</i><div><b data-t="m2">Cutting plan</b><span data-t="m2p">19 methods side by side, your own stock lengths and quantities, saw cut, splices, bundle cutting, urgent parts, all profiles in one go, five ways to sort, 2D and 3D preview, Excel for A4, profile prices with VAT, cost of parts and waste.</span></div></li>
+                        <li><i>03</i><div><b data-t="m3">Bolts</b><span data-t="m3p">Bolts, washers, nuts and anchors read from the IFC by size and standard, site allowance, price by piece or kilo, bulk pricing, VAT, cost by type and by item, Excel.</span></div></li>
+                        <li><i>04</i><div><b data-t="m4">Paint</b><span data-t="m4p">Surface area of every mark, paint catalogue, systems coat by coat, blasting and labour, assigning by right click, litres and kilos to order, cost by system, mark group and mark, Excel.</span></div></li>
+                        <li class="later"><i>05</i><div><b data-t="m5">Quote</b><span data-t="m5p">Brings steel, bolts, paint and labour into one offer.</span><em data-t="later">In development</em></div></li>
+                        <li><i></i><div><b data-t="m11">3D model</b><span data-t="m11p">Stage, site status, paint, colour and note by right click, tracking list at the side, colour by stage, paint or class, saved filters, sections by plane, box, axis or level, six ways to measure, axes, levels and labels, piece card.</span></div></li>
+                        <li><i></i><div><b data-t="m12">Operation settings</b><span data-t="m12p">Add, remove, rename, reorder and colour the operations for single parts, assemblies and site, 157 icons, undo, back to defaults.</span></div></li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 data-t="mod_b">Production, shipping and site</h3>
+                    <ol>
+                        <li class="later"><i>06</i><div><b data-t="m6">Plate cutting records</b><span data-t="m6p">Heat and lot numbers, sheets cut, offcuts.</span><em data-t="later">In development</em></div></li>
+                        <li><i>07</i><div><b data-t="m7">Profile cutting records</b><span data-t="m7p">Bars and single parts ticked off with date, operator and overtime, many at once, welded splices, filter by day or status, layout view, Excel.</span></div></li>
+                        <li><i>08</i><div><b data-t="m8">Single parts</b><span data-t="m8p">Cutting, coping, drilling and the operations you add, parts bought ready, quick entry, history, worker analysis, reports, right-click About and Show in model.</span></div></li>
+                        <li><i>09</i><div><b data-t="m9">Fabrication</b><span data-t="m9p">From the drawing to the last coat: by piece or by mark, quick entry and barcode, one or more people per job, overtime, any date, column and advanced filters, history, tonnage and worker analysis, HTML, Excel, PDF, tracking list, right-click About and Show in model.</span></div></li>
+                        <li><i>10</i><div><b data-t="m10">Shipping and site</b><span data-t="m10p">Packages with number, name and note, moving pieces between them, weights and sizes, package shown in the 3D model, subcontractors, shipped, erected, problems, right-click About and Show in model.</span></div></li>
+                        <li><i></i><div><b data-t="m13">Workers, attendance and pay</b><span data-t="m13p">Daily attendance with reasons, copy the day before, monthly summary, salary or daily wage, deductions and net pay, crews and helpers, project assignment, leaving dates, Excel.</span></div></li>
+                        <li><i></i><div><b data-t="m14">Reports</b><span data-t="m14p">Project progress in six pages, all projects over any number of days, tonnes or pieces, day against day, progress curve, cost per kilo, HTML, Excel, PDF.</span></div></li>
+                        <li><i></i><div><b data-t="m15">Phones and other computers</b><span data-t="m15p">Joining by QR code or pasted code, approval for each device, three roles, start with Windows, light and dark looks.</span></div></li>
+                        <li class="later"><i></i><div><b data-t="m17">Customer code</b><span data-t="m17p">A code for each project, typed on our web page: progress, 3D model, deliveries and a short weekly report, as much of it as you open.</span><em data-t="later">In development</em></div></li>
+                        <li class="later"><i></i><div><b data-t="m16">Report about the project</b><span data-t="m16p">One document that describes the whole project.</span><em data-t="later">In development</em></div></li>
+                    </ol>
+                </div>
+            </div>
+            <p class="note" data-t="ui_note">The program runs on Windows and its interface is in Turkish. The names, prices and pay in the pictures belong to a sample project.</p>
+        </section>
+    </main>
+
+    <footer class="foot" id="contact">
+        <p data-t="foot_p">Do you fabricate steel? Tell us how your shop works.</p>
+        <a class="mail" href="mailto:msultan@galahat.com?subject=TLI%20Steel%20Inspector">msultan@galahat.com</a>
+        <div class="links">
+            <div><b>TLI Steel Inspector</b>
+                <a href="#cutting" data-t="toc_cutting">Cutting</a>
+                <a href="#prices" data-t="toc_prices">Prices</a>
+                <a href="#modules" data-t="toc_modules">Everything in it</a></div>
+            <div><b data-t="foot_apps">Our apps</b>
+                <a href="../qr-sms-forwarder/index.html">QR SMS Forwarder</a>
+                <a href="../my-alarm/index.html">My Alarm</a></div>
+            <div><b>Galahat Dev</b>
+                <a href="../index.html" data-t="foot_home">Home</a>
+                <a href="../index.html#about" data-t="foot_about">About us</a></div>
+        </div>
+        <small><span>&copy; 2026 Galahat Dev.</span> <span data-t="tm">Tekla is a trademark of Trimble Inc. TLI Steel Inspector is an independent product and is not affiliated with Trimble.</span></small>
+    </footer>
+
+    <script src="../assets/js/tli-hall.js"></script>
+    <script src="../assets/js/hall.js"></script>
+    <script src="../assets/js/tli-tr.js"></script>
+    <script src="../assets/js/tli-demos.js"></script>
+    <script src="../assets/js/crew.js"></script>
+    <script src="../assets/js/tli.js"></script>
+</body>
+</html>

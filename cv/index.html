@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammed Sultan - Endüstri Mühendisi</title>
+    <meta name="theme-color" content="#e9ebee">
+    <link rel="icon" type="image/png" href="../assets/images/brand/galahat-logo.png">
+    <link rel="apple-touch-icon" href="../assets/images/brand/galahat-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cv.css">
+</head>
+<body>
+
+    <header class="top">
+        <a class="brand" href="../index.html" data-i18n-label="home" aria-label="Ana sayfa">
+            <img src="../assets/images/brand/mark.svg" alt="" width="30" height="33">
+            <span>Galahat Dev</span>
+        </a>
+        <div class="tools">
+            <div class="langs" role="group" data-i18n-label="lang_group" aria-label="Dil">
+                <button type="button" data-lang-btn="tr" lang="tr" aria-pressed="true">Türkçe</button>
+                <button type="button" data-lang-btn="en" lang="en" aria-pressed="false">English</button>
+                <button type="button" data-lang-btn="ar" lang="ar" aria-pressed="false">العربية</button>
+            </div>
+            <button type="button" class="text print" onclick="printCV()" data-i18n="print_btn">Yazdır</button>
+            <button type="button" class="btn" id="btn-download-pdf" onclick="downloadPDF()"><span id="ui-pdf-btn-text" data-i18n="pdf_btn">PDF İndir</span></button>
+        </div>
+    </header>
+
+    <main>
+        <div class="intro">
+            <div>
+                <h1 data-i18n="name">Muhammed Sultan</h1>
+                <p class="role" data-i18n="role">Endüstri Mühendisi</p>
+                <p class="bio" data-i18n="bio">6+ yıllık ağır çelik modelleme ve inşaat çizimi deneyimine sahip Endüstri Mühendisi. Süreç optimizasyonu, 3D yapı tasarımı ve yazılım otomasyonu ile verimli mühendislik çözümleri üretir.</p>
+                <p class="contact">
+                    <a href="mailto:msultan@galahat.com" dir="ltr">msultan@galahat.com</a>
+                    <a href="mailto:msultan5974@gmail.com" dir="ltr">msultan5974@gmail.com</a>
+                </p>
+            </div>
+            <img id="cv-photo" src="../assets/images/profile/muhammed-sultan.jpeg" alt="Muhammed Sultan">
+        </div>
+
+        <!-- personal details, set out like the title block of a drawing -->
+        <dl class="block">
+                <div><dt data-i18n="dob_label">Doğum Tarihi</dt><dd dir="ltr">24-05-2002</dd></div>
+                <div><dt data-i18n="pob_label">Doğum Yeri</dt><dd>HAMA</dd></div>
+                <div><dt data-i18n="gender_label">Cinsiyet</dt><dd data-i18n="gender_val">Erkek</dd></div>
+                <div><dt data-i18n="marital_label">Medeni Durum</dt><dd data-i18n="marital_val">Bekar</dd></div>
+                <div><dt data-i18n="license_label">Sürücü Ehliyeti</dt><dd>B</dd></div>
+        </dl>
+
+        <section>
+                <h2 data-i18n="exp_title">İş Deneyimi</h2>
+                <div>
+                    <article class="row">
+                        <p class="when now" data-i18n="exp1_date">Eki 2026 - Devam Ediyor</p>
+                        <div>
+                            <h3 data-i18n="exp1_role">Endüstri Mühendisi & Ağır Çelik Tasarım Uzmanı</h3>
+                            <p class="where" data-i18n="exp1_company">AVM Grup, Konya, Türkiye</p>
+                            <ul>
+                            <li data-i18n="exp1_b1">Ağır çelik yapıların 3D modellenmesi ve imalat (shop-drawing) çizimlerinin uçtan uca yönetimi.</li>
+                            <li data-i18n="exp1_b2">Endüstri mühendisliği prensipleriyle operasyonel iş akışlarının ve üretim süreçlerinin optimizasyonu.</li>
+                            <li data-i18n="exp1_b3">Tasarım maliyetlerini düşüren sahaya uygun mühendislik çözümleri.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="row">
+                        <p class="when now" data-i18n="exp2_date">2018 - Devam Ediyor</p>
+                        <div>
+                            <h3 data-i18n="exp2_role">Serbest Çalışan (Freelance)</h3>
+                            <p class="where" data-i18n="exp2_company">İnşaat Mühendisliği Çizimleri & Ağır Çelik Modelleme</p>
+                            <ul>
+                            <li data-i18n="exp2_b1">Sıfır hata prensibiyle karmaşık 3D çelik konstrüksiyon modellerinin hazırlanması.</li>
+                            <li data-i18n="exp2_b2">Tasarım süreçlerini hızlandıran özel yazılım ve eklentilerin geliştirilmesi.</li>
+                            </ul>
+                            <a class="more" href="https://drive.google.com/file/d/10fHQ2x7F9hndjWoSjpTipSK_N8kPats6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" data-i18n="contact_portfolio">Çizim ve Modelleme Portfolyomu İnceleyin</a>
+                        </div>
+                    </article>
+                    <article class="row">
+                        <p class="when" data-i18n="exp3_date">Haz 2023 - Ağu 2023</p>
+                        <div>
+                            <h3 data-i18n="exp3_role">Endüstri Mühendisi Stajyeri</h3>
+                            <p class="where" data-i18n="exp3_company">Çelikerler, Bartın, Türkiye</p>
+                            <ul>
+                            <li data-i18n="exp3_b1">Veri analizi ve kapasite planlama ile üretim verimliliğinin artırılması.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="row">
+                        <p class="when" data-i18n="exp4_date">Haz 2022 - Ağu 2022</p>
+                        <div>
+                            <h3 data-i18n="exp4_role">Endüstri Mühendisi Stajyeri (Gönüllü)</h3>
+                            <p class="where" data-i18n="exp3_company">Çelikerler, Bartın, Türkiye</p>
+                            <ul>
+                            <li data-i18n="exp4_b1">Maliyet analizi ve teknik resim süreçlerine destek.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        <section>
+                <h2 data-i18n="proj_title">Projeler & Uygulamalar</h2>
+                <div>
+                    <article class="row">
+                        <p class="when" data-i18n="proj1_date">Galahat Dev</p>
+                        <div>
+                            <h3 data-i18n="proj_tli_role">TLI Steel Inspector</h3>
+                            <p class="where" data-i18n="proj_tli_company">Çelik İmalatçıları için Windows ERP’si (Geliştiriliyor)</p>
+                            <ul>
+                            <li data-i18n="proj_tli_b1">Tekla/IFC modelinden kesim planı, sac yerleşimi, cıvata, boya ve maliyet hesabı.</li>
+                            <li data-i18n="proj_tli_b2">Her parçanın 3D modelde montaja kadar takibi; çalışan, yoklama ve rapor modülleri.</li>
+                            </ul>
+                            <a class="more" href="../tli-steel-inspector/index.html" target="_blank" rel="noopener noreferrer" data-i18n="proj1_link">Uygulama Detaylarını İncele</a>
+                        </div>
+                    </article>
+                    <article class="row">
+                        <p class="when" data-i18n="proj1_date">Galahat Dev</p>
+                        <div>
+                            <h3 data-i18n="proj_qr_role">QR SMS Forwarder</h3>
+                            <p class="where" data-i18n="proj_qr_company">Android Uygulaması (Yakında)</p>
+                            <ul>
+                            <li data-i18n="proj_qr_b1">SMS, kod ve arama bildirimlerini uçtan uca şifreli olarak diğer telefona ileten uygulama.</li>
+                            <li data-i18n="proj_qr_b2">QR kodla hesapsız eşleştirme; mesajları bilgisayar tarayıcısından okuma ve yanıtlama.</li>
+                            </ul>
+                            <a class="more" href="../qr-sms-forwarder/index.html" target="_blank" rel="noopener noreferrer" data-i18n="proj1_link">Uygulama Detaylarını İncele</a>
+                        </div>
+                    </article>
+                    <article class="row">
+                        <p class="when" data-i18n="proj1_date">Galahat Dev</p>
+                        <div>
+                            <h3 data-i18n="proj1_role">My Alarm: Alarm Clock & Task</h3>
+                            <p class="where" data-i18n="proj1_company">Bağımsız Android Uygulama Geliştiricisi</p>
+                            <ul>
+                            <li data-i18n="proj1_b1">Matematik/hafıza görevleri çözülmeden kapanmayan Android alarm uygulaması.</li>
+                            <li data-i18n="proj1_b2">UI/UX tasarımı, yazılım mimarisi ve Google Play yayın sürecinin yönetimi.</li>
+                            </ul>
+                            <a class="more" href="../my-alarm/index.html" target="_blank" rel="noopener noreferrer" data-i18n="proj1_link">Uygulama Detaylarını İncele</a>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        <section>
+                <h2 data-i18n="edu_title">Eğitim</h2>
+                <div>
+                    <article class="row">
+                        <p class="when" data-i18n="edu1_date">Eyl 2020 - Ara 2024</p>
+                        <div>
+                            <h3 data-i18n="edu1_role">Endüstri Mühendisliği Lisans</h3>
+                            <p class="where" data-i18n="edu1_company">KTO Karatay Üniversitesi, Konya, Türkiye</p>
+                            <ul>
+                            <li data-i18n="edu1_b1">Üretim planlama, süreç optimizasyonu, yöneylem araştırması, kalite yönetimi ve veri analizi alanlarında mühendislik eğitimi.</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="row">
+                        <p class="when" data-i18n="edu2_date">Eyl 2016 - Tem 2020</p>
+                        <div>
+                            <h3 data-i18n="edu2_role">Ağ İşletmenliği Lise Diploması</h3>
+                            <p class="where" data-i18n="edu2_company">Fatih Mesleki ve Teknik Anadolu Lisesi, Ankara, Türkiye</p>
+                            <ul>
+                            <li data-i18n="edu2_b1">Ağ mimarisi eğitimi ve CISCO Ağ Akademisi CCNA-4 sertifikasyonu.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        <section>
+                <h2 data-i18n="skills_title">Beceriler & Yazılımlar</h2>
+                <div>
+                    <div class="skills">
+                        <div>
+                            <h3 data-i18n="skill_eng">Mühendislik & Tasarım</h3>
+                            <ul>
+                                <li><span dir="ltr">Tekla Structures</span><i class="level" style="--n:5" role="img" aria-label="5/5"></i></li>
+                                <li><span dir="ltr">AutoCAD</span><i class="level" style="--n:5" role="img" aria-label="5/5"></i></li>
+                                <li><span dir="ltr">SolidWorks</span><i class="level" style="--n:2" role="img" aria-label="2/5"></i></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 data-i18n="skill_soft">Yazılım & Geliştirme</h3>
+                            <ul>
+                                <li><span dir="ltr">C#</span><i class="level" style="--n:5" role="img" aria-label="5/5"></i></li>
+                                <li><span dir="ltr">Android Studio</span><i class="level" style="--n:4" role="img" aria-label="4/5"></i></li>
+                                <li><span dir="ltr">C++</span><i class="level" style="--n:3" role="img" aria-label="3/5"></i></li>
+                                <li><span data-i18n="skill_robotics">Robotik</span><i class="level" style="--n:3" role="img" aria-label="3/5"></i></li>
+                                <li><span dir="ltr">Python</span><i class="level" style="--n:2" role="img" aria-label="2/5"></i></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 data-i18n="skill_data">Veri & Analiz</h3>
+                            <ul>
+                                <li><span dir="ltr">Excel</span><i class="level" style="--n:5" role="img" aria-label="5/5"></i></li>
+                                <li><span dir="ltr">Minitab</span><i class="level" style="--n:3" role="img" aria-label="3/5"></i></li>
+                                <li><span dir="ltr">MATLAB</span><i class="level" style="--n:3" role="img" aria-label="3/5"></i></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 data-i18n="skill_creative">Tasarım & Ofis</h3>
+                            <ul>
+                                <li><span dir="ltr">PowerPoint</span><i class="level" style="--n:5" role="img" aria-label="5/5"></i></li>
+                                <li><span dir="ltr">Word</span><i class="level" style="--n:4" role="img" aria-label="4/5"></i></li>
+                                <li><span dir="ltr">Photoshop</span><i class="level" style="--n:3" role="img" aria-label="3/5"></i></li>
+                                <li><span dir="ltr">Clip Studio</span><i class="level" style="--n:3" role="img" aria-label="3/5"></i></li>
+                                <li><span dir="ltr">Blender</span><i class="level" style="--n:3" role="img" aria-label="3/5"></i></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        <section>
+                <h2 data-i18n="lang_title">Diller</h2>
+                <div>
+                    <ul class="pairs">
+                        <li><b data-i18n="lang_tr">Türkçe</b> <span data-i18n="lang_tr_level">Akıcı / Ana Dil</span></li>
+                        <li><b data-i18n="lang_ar">Arapça</b> <span data-i18n="lang_ar_level">Ana Dil</span></li>
+                        <li><b data-i18n="lang_en">İngilizce</b> <span data-i18n="lang_en_level">Temel - Orta</span></li>
+                    </ul>
+                </div>
+            </section>
+        <section>
+                <h2 data-i18n="interests_title">İlgi Alanları</h2>
+                <div>
+                    <ul class="plain">
+                        <li data-i18n="int_1">Seramik kursu</li>
+                        <li data-i18n="int_2">Müzik dinleme</li>
+                        <li data-i18n="int_3">Bitki ekmek</li>
+                        <li data-i18n="int_4">Yazılım geliştirmek</li>
+                    </ul>
+                </div>
+            </section>
+    </main>
+
+    <footer class="end">
+        <p data-i18n="footer_copy">&copy; 2026 Muhammed Sultan. Tüm hakları saklıdır.</p>
+        <div>
+            <button type="button" class="text" onclick="printCV()" data-i18n="print_btn">Yazdır</button>
+            <button type="button" class="btn" id="btn-download-pdf-footer" onclick="downloadPDF()" data-i18n="pdf_btn">PDF İndir</button>
+        </div>
+    </footer>
+
+    <div id="toast" role="status"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <script src="cv.js"></script>
+    <script src="photo-fallback.js"></script>
+    <script src="pdf-export.js"></script>
+</body>
+</html>

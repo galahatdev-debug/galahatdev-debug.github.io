@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galahat Dev: an ERP for steel and Android apps</title>
+    <meta name="description" content="We’re Galahat Dev, an independent team making TLI Steel Inspector, an ERP for steel fabricators, and two Android apps: QR SMS Forwarder and My Alarm.">
+    <meta name="theme-color" content="#e9ebee">
+    <link rel="icon" type="image/png" href="assets/images/brand/galahat-logo.png">
+    <link rel="apple-touch-icon" href="assets/images/brand/galahat-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/hall.css">
+    <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+    <header class="top">
+        <a class="brand" href="./index.html" aria-label="Galahat Dev, home">
+            <img src="assets/images/brand/mark.svg" alt="" width="30" height="33">
+            <span>Galahat Dev</span>
+        </a>
+        <nav aria-label="Main">
+            <a class="wide" href="#tli-steel-inspector">Apps</a>
+            <a class="wide" href="#about">About us</a>
+            <a href="cv/index.html" target="_blank" rel="noopener noreferrer">CV</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero: the mark in tempered steel (assets/js/emblem.js) -->
+        <section class="hero">
+            <div class="emblem" id="emblem" role="img" aria-label="The Galahat mark, a shield crossed by an arrow, in tempered steel">
+                <div class="frame"><img src="assets/images/brand/mark.svg" alt="" width="890" height="980"></div>
+            </div>
+
+            <div class="lead">
+                <h1>Software that does its job.</h1>
+                <p>We’re Galahat Dev, an independent team. We make an ERP for steel fabricators, and Android apps.</p>
+            </div>
+
+            <ul class="index">
+                <li><a href="#tli-steel-inspector">
+                    <img src="assets/images/tli-steel-inspector/icon.svg" alt="" width="48" height="48">
+                    <span><b>TLI Steel Inspector</b> For Windows, coming soon</span>
+                </a></li>
+                <li><a href="#qr-sms-forwarder">
+                    <img src="assets/images/qr-sms-forwarder/icon.svg" alt="" width="48" height="48">
+                    <span><b>QR SMS Forwarder</b> Coming soon</span>
+                </a></li>
+                <li><a href="#my-alarm">
+                    <img src="assets/images/my-alarm/icon.png" alt="" width="48" height="48">
+                    <span><b>My Alarm</b> On Google Play</span>
+                </a></li>
+            </ul>
+        </section>
+
+        <!-- TLI Steel Inspector: the sample hall, live (assets/js/hall.js) -->
+        <section class="hall" id="tli-steel-inspector">
+            <div class="view" id="view" role="img" aria-label="3D model of a steel hall. Each piece is coloured by its stage on the chosen day.">
+                <div class="frame"><img src="assets/images/tli-steel-inspector/hall.webp" alt="" width="1500" height="707" loading="lazy"></div>
+            </div>
+            <div class="tag" id="tag" hidden></div>
+
+            <div class="lead">
+                <p class="app"><img src="assets/images/tli-steel-inspector/icon.svg" alt="" width="40" height="40"> TLI Steel Inspector <em>For Windows, coming soon</em></p>
+                <h2>Know where every piece is.</h2>
+                <p>An ERP for steel fabricators. It reads a Tekla model, plans the cutting, prices the job and follows each piece through the shop to the site.</p>
+                <p class="go"><a class="btn dark" href="tli-steel-inspector/index.html">See everything it does</a></p>
+            </div>
+
+            <div class="days">
+                <div class="now">
+                    <p class="day"><b id="day-n">Day 38</b> <span id="day-t">of 50</span></p>
+                    <ul class="key">
+                        <li style="--c:#b87c1a"><span>In the shop</span> <b id="k0">&nbsp;</b></li>
+                        <li style="--c:#983a2a"><span>Painted</span> <b id="k1">&nbsp;</b></li>
+                        <li style="--c:#9a70c8"><span>Shipped</span> <b id="k2">&nbsp;</b></li>
+                        <li style="--c:#2354c7"><span>Erected</span> <b id="k3">&nbsp;</b></li>
+                    </ul>
+                </div>
+                <div class="chart">
+                    <svg id="bands" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                    <i id="head" aria-hidden="true"></i>
+                    <input id="scrub" type="range" min="0" max="50" step="0.1" value="38" aria-label="Day of the project">
+                </div>
+                <p class="note">Sample project: a 24 × 36 m hall, 200 assemblies, 45 tonnes. Drag the day, or pick a piece.</p>
+            </div>
+        </section>
+
+        <!-- QR SMS Forwarder: real AES-256-GCM in the page -->
+        <section class="relay" id="qr-sms-forwarder">
+            <div class="head">
+                <div>
+                    <p class="app"><img src="assets/images/qr-sms-forwarder/icon.svg" alt="" width="40" height="40"> QR SMS Forwarder <em>Coming soon</em></p>
+                    <h2>Leave the second phone at home.</h2>
+                </div>
+                <div>
+                    <p>Scan one QR code and its texts, codes and call alerts reach the phone you carry. There is no account, and every message is encrypted before it leaves.</p>
+                    <p class="go"><a class="more" href="qr-sms-forwarder/index.html">See how it works</a></p>
+                </div>
+            </div>
+
+            <div class="wire">
+                <div class="handset">
+                    <p class="where">Phone at home</p>
+                    <div class="glass">
+                        <label for="sms">New message, SIM 1</label>
+                        <textarea id="sms" rows="3" maxlength="60" spellcheck="false" autocomplete="off">Your code is 481 902</textarea>
+                        <small>Edit this text</small>
+                    </div>
+                </div>
+                <div class="cipher">
+                    <p class="where">What the relay sees</p>
+                    <output id="cipher" for="sms" aria-live="off">9f 3a c1 07 5e d2 48 b6 1c 80 e4 2b 77 0d f9 63 a5 1e 92 cc 38 d4 6f 0b</output>
+                    <p class="note" id="cipher-note">AES-256-GCM</p>
+                </div>
+                <div class="handset">
+                    <p class="where">Phone you carry</p>
+                    <div class="glass">
+                        <span class="from">Message from SIM 1</span>
+                        <p id="plain">Your code is 481 902</p>
+                        <small>Decrypted on this phone</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- QR SMS Forwarder: the app itself -->
+        <section class="screens" aria-label="QR SMS Forwarder screens">
+            <div class="rig">
+                <figure>
+                    <img src="assets/images/qr-sms-forwarder/screens/pairing.webp" width="820" height="1700" loading="lazy" alt="Pairing screen with a QR code to scan">
+                    <figcaption><b>Scan once</b> One QR code pairs the two phones.</figcaption>
+                </figure>
+                <figure class="pc">
+                    <img src="assets/images/qr-sms-forwarder/screens/pc.webp" width="1200" height="862" loading="lazy" alt="Reading and answering texts in a computer’s browser">
+                    <figcaption><b>Answer from your computer</b> Open the phone’s address in any browser on the same Wi-Fi. No internet needed.</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/qr-sms-forwarder/screens/calls.webp" width="820" height="1700" loading="lazy" alt="Incoming call alert with silence and reject buttons, above the call history">
+                    <figcaption><b>Catch the call</b> See who is ringing at home, then silence or reject it.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- My Alarm: night turns to morning as you scroll -->
+        <section class="alarm" id="my-alarm">
+            <div class="stage">
+                <div class="sky"></div>
+                <div class="sky dawn"></div>
+                <svg class="sun" viewBox="0 0 512 400" aria-hidden="true">
+                    <defs><linearGradient id="disk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3d6"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient></defs>
+                    <circle cx="256" cy="275" r="138" fill="url(#disk)"/>
+                    <g stroke="#fff0cf" stroke-width="13" stroke-linecap="round">
+                        <path d="M256 88v26M159 112l13 23M353 112l-13 23M90 180l24 14M422 180l-24 14M66 275h26M446 275h-26"/>
+                    </g>
+                </svg>
+                <div class="hill"></div>
+
+                <div class="phone">
+                    <img src="assets/images/my-alarm/screens/tasks.webp" width="820" height="1700" alt="Setting a 7:00 alarm and choosing its tasks" class="on">
+                    <img src="assets/images/my-alarm/screens/find-object.webp" width="820" height="1700" alt="The alarm asks for an electric kettle and recognises it through the camera">
+                    <img src="assets/images/my-alarm/screens/push-ups.webp" width="820" height="1700" alt="The camera counting seven of ten push-ups">
+                    <img src="assets/images/my-alarm/screens/wake-up-test.webp" width="820" height="1700" alt="The wake-up test with 50 seconds left">
+                </div>
+
+                <div class="copy">
+                    <p class="app"><img src="assets/images/my-alarm/icon.png" alt="" width="40" height="40"> My Alarm</p>
+                    <h2>You can’t turn it off half asleep.</h2>
+                    <ol>
+                        <li class="on">Choose what it takes to stop it. There are sixteen tasks, all free.</li>
+                        <li>In the morning it can name something in your home. Get up, find it, take a photo.</li>
+                        <li>Or do your push-ups. The camera counts them.</li>
+                        <li>A few minutes later it checks you’re still up. Miss that, and it rings again.</li>
+                    </ol>
+                    <p class="go">
+                        <a class="btn light" href="https://play.google.com/store/apps/details?id=com.galahatdev.myalarm" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+                        <a class="more" href="my-alarm/index.html">See all features</a>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About us -->
+        <section class="about" id="about">
+            <h2>We build everything ourselves, start to finish.</h2>
+            <div>
+                <p>Design, code, testing and support all happen in one team. We come from heavy steel engineering, where a part either fits or it doesn’t, and we hold our software to the same standard.</p>
+                <p>When you write to us, the people who built it write back.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot" id="contact">
+        <p>Questions, bugs or a project in mind?</p>
+        <a class="mail" href="mailto:msultan@galahat.com">msultan@galahat.com</a>
+        <div class="links">
+            <div><b>TLI Steel Inspector</b>
+                <a href="tli-steel-inspector/index.html">Overview</a>
+                <a href="tli-steel-inspector/index.html#cutting">Cutting plan</a>
+                <a href="tli-steel-inspector/index.html#modules">All features</a></div>
+            <div><b>QR SMS Forwarder</b>
+                <a href="qr-sms-forwarder/index.html">Overview</a>
+                <a href="qr-sms-forwarder/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                <a href="qr-sms-forwarder/terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Use</a></div>
+            <div><b>My Alarm</b>
+                <a href="my-alarm/index.html">Overview</a>
+                <a href="my-alarm/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                <a href="my-alarm/terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Use</a></div>
+            <div><b>Galahat Dev</b>
+                <a href="https://play.google.com/store/apps/developer?id=Galahat+Dev" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="cv/index.html" target="_blank" rel="noopener noreferrer">CV</a></div>
+        </div>
+        <small>&copy; 2026 Galahat Dev. All rights reserved.</small>
+    </footer>
+
+    <script src="assets/js/site.js"></script>
+    <script src="assets/js/emblem.js"></script>
+    <script src="assets/js/tli-hall.js"></script>
+    <script src="assets/js/hall.js"></script>
+</body>
+</html>
