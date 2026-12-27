@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 16 76 76" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="12" y1="8" x2="96" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D192B"/>
+      <stop offset="52%" stop-color="#152B4A"/>
+      <stop offset="100%" stop-color="#08101C"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="54" cy="54" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#64B5F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#64B5F6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bubbleGrad" x1="50" y1="49" x2="72" y2="71" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A0CFFF"/>
+      <stop offset="100%" stop-color="#3B8EEA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sapphire Gradient Background -->
+  <rect x="0" y="0" width="108" height="108" fill="url(#bgGrad)"/>
+  <circle cx="54" cy="54" r="44" fill="url(#glowGrad)"/>
+
+  <!-- Minimalist Outer Glass Ring -->
+  <path d="M54,28C39.64,28 28,39.64 28,54C28,68.36 39.64,80 54,80C68.36,80 80,68.36 80,54C80,39.64 68.36,28 54,28Z"
+        fill="#A0CFFF" fill-opacity="0.09"
+        stroke="#A0CFFF" stroke-opacity="0.27" stroke-width="1.5"/>
+
+  <!-- Left Device / Sender Bubble -->
+  <path d="M37,43C37,39.69 39.69,37 43,37H53C56.31,37 59,39.69 59,43V50C59,53.31 56.31,56 53,56H45L39,60.5V55.2C37.79,54.11 37,52.64 37,51V43Z"
+        fill="#FFFFFF"/>
+
+  <!-- Right Device / Receiver Bridge Bubble -->
+  <path d="M50,55C50,51.69 52.69,49 56,49H66C69.31,49 72,51.69 72,55V62C72,63.64 71.21,65.11 70,66.2V71.5L64,67H56C52.69,67 50,64.31 50,61V55Z"
+        fill="url(#bubbleGrad)"/>
+
+  <!-- Relay Pulse Dot -->
+  <circle cx="61" cy="58" r="2.5" fill="#FFFFFF"/>
+</svg>
