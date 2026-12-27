@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="TLI Steel Inspector">
+  <!-- TLI Steel Inspector kurumsal logo: I-profil (çelik kesit), çelik mavisi. Masaüstü karşılığı: MY_pro/Core/BrandMark.cs -->
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="#2f5f99"/>
+  <path d="M16 14h32v8H36v20h12v8H16v-8h12V22H16z" fill="#fff"/>
+</svg>
