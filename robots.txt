@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://galahatdev-debug.github.io/sitemap.xml
