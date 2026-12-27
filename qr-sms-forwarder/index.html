@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR SMS Forwarder: one phone in your pocket, both numbers on it</title>
+    <meta name="description" content="QR SMS Forwarder links two Android phones with one QR code. Texts, codes, app messages and call alerts reach the phone you carry, encrypted with AES-256-GCM. Coming soon to Google Play." data-tr="QR SMS Forwarder iki Android telefonu tek QR kodla bağlar. Mesajlar, kodlar, uygulama bildirimleri ve arama uyarıları AES-256-GCM ile şifrelenip yanınızdaki telefona gelir. Yakında Google Play’de.">
+    <link rel="alternate" hreflang="en" href="https://galahatdev-debug.github.io/qr-sms-forwarder/">
+    <link rel="alternate" hreflang="tr" href="https://galahatdev-debug.github.io/qr-sms-forwarder/?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://galahatdev-debug.github.io/qr-sms-forwarder/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Galahat Dev">
+    <meta property="og:url" content="https://galahatdev-debug.github.io/qr-sms-forwarder/">
+    <meta property="og:title" content="QR SMS Forwarder: one phone in your pocket, both numbers on it">
+    <meta property="og:description" content="QR SMS Forwarder links two Android phones with one QR code. Texts, codes, app messages and call alerts reach the phone you carry, encrypted with AES-256-GCM. Coming soon to Google Play.">
+    <meta property="og:image" content="https://galahatdev-debug.github.io/assets/images/share/sms.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Two phones linked by one QR code">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#e9ebee">
+    <meta name="color-scheme" content="only light">
+    <link rel="icon" type="image/png" href="../assets/images/brand/icon-48.png">
+    <link rel="apple-touch-icon" href="../assets/images/brand/icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/site.css">
+    <link rel="stylesheet" href="../assets/css/alarm.css">
+    <link rel="stylesheet" href="../assets/css/app.css">
+    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="preload" as="script" href="../assets/js/site-tr.js">
+    <link rel="preload" as="script" href="../assets/js/lang.js">
+    <script>(d => { d.classList.add('js'); let l = (/[?&]lang=(\w\w)/.exec(location.search) || [])[1]; try { l = l || localStorage.getItem('tli-lang'); } catch (e) { /* private mode */ } if ((l || navigator.language || 'en').slice(0, 2) === 'tr') { d.classList.add('tr-wait'); setTimeout(() => d.classList.remove('tr-wait'), 3000); } })(document.documentElement)</script>
+    <script src="../assets/js/old.js" defer></script>
+    <script src="../assets/js/find.js" defer></script>
+<script src="../assets/js/mail.js" defer></script>
+    <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://galahatdev-debug.github.io/#org","name":"Galahat Dev","url":"https://galahatdev-debug.github.io/","logo":"https://galahatdev-debug.github.io/assets/images/brand/icon-180.png","sameAs":["https://play.google.com/store/apps/developer?id=Galahat+Dev"]},{"@type":"MobileApplication","name":"QR SMS Forwarder","url":"https://galahatdev-debug.github.io/qr-sms-forwarder/","image":"https://galahatdev-debug.github.io/assets/images/share/sms.jpg","applicationCategory":"CommunicationApplication","operatingSystem":"Android","description":"Links two Android phones with one QR code and brings texts, codes and call alerts to the phone you carry. In development.","publisher":{"@id":"https://galahatdev-debug.github.io/#org"}}]}</script>
+</head>
+<body>
+
+    <a class="skip" href="#main">Skip to the content</a>
+    <header class="top">
+        <a class="brand" href="../index.html" aria-label="Galahat Dev, home">
+            <img src="../assets/images/brand/mark.svg" alt="" width="30" height="33">
+            <span>Galahat Dev</span>
+        </a>
+        <nav aria-label="Main">
+            <a class="wide" href="privacy-policy.html">Privacy</a>
+            <a class="wide" href="terms-of-service.html">Terms</a>
+            <a href="../index.html#tli-steel-inspector">All apps</a>
+            <a class="wide" href="#contact">Contact</a>
+            <span class="langs">
+                <button type="button" data-lang="en" aria-pressed="true" lang="en">English</button>
+                <button type="button" data-lang="tr" aria-pressed="false" lang="tr">Türkçe</button>
+            </span>
+        </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+
+        <!-- Two phones, live (assets/js/bridge.js) -->
+        <section class="link" id="try">
+            <div>
+                <p class="app"><img src="../assets/images/qr-sms-forwarder/icon.svg" alt="" width="40" height="40"> QR SMS Forwarder <em>In development, coming soon to Google Play</em></p>
+                <h1><span>One phone in your pocket.</span> <span>Both numbers on it.</span></h1>
+                <p class="lede">Leave the second phone at home on its charger. Its texts, codes, app messages and calls reach you wherever you are.</p>
+                <div class="pick" role="group" aria-label="What to watch">
+                    <button type="button" data-scene="pair" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h5v5H3zM12 3h5v5h-5zM3 12h5v5H3zM12 12h2v2M17 12v5h-3"/></svg>Pair</button>
+                    <button type="button" data-scene="text" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h14v9H9l-4 3.4V13H3z"/></svg>Get a text</button>
+                    <button type="button" data-scene="reply" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L3 10l5 5M3.4 10H12q5 0 5 5"/></svg>Reply</button>
+                    <button type="button" data-scene="call" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h3.4l1.4 4-2 1.6q1.6 3.2 4.6 4.6l1.6-2 4 1.4V16q0 1.4-1.6 1.2Q4.6 16 2.8 4.6 2.6 3 4 3z"/></svg>Take a call</button>
+                </div>
+                <p class="hint bridge-hint" role="status">One scan links the two phones.</p>
+            </div>
+            <div class="bridge">
+                <div class="home"><p class="where">Phone at home</p><div class="ph"><img data-tr src="../assets/images/qr-sms-forwarder/screens/pairing.webp" width="820" height="1700" alt="Pairing screen with a QR code to scan"></div></div>
+                <div class="air" aria-hidden="true"><code>9f 3a c1 07 5e d2</code><code>48 b6 1c 80 e4 2b</code><span class="way"></span><code>77 0d f9 63 a5 1e</code><small>Encrypted on the way</small></div>
+                <div><p class="where">Phone you carry</p><div class="ph"><img data-tr src="../assets/images/qr-sms-forwarder/screens/sms.webp" width="820" height="1700" alt="A bank code arriving as a text"></div></div>
+            </div>
+        </section>
+
+        <!-- Real AES-256-GCM in the page (assets/js/site.js) -->
+        <section class="part paper" id="security">
+            <div class="head">
+                <h2>The relay carries it. It can’t read it.</h2>
+                <div><p>Each message is locked on one phone and opened on the other. What travels in between looks like this.</p></div>
+            </div>
+            <div class="wire">
+                <div class="handset">
+                    <p class="where">Phone at home</p>
+                    <div class="glass">
+                        <label for="sms">New message, SIM 1</label>
+                        <textarea id="sms" rows="3" maxlength="60" spellcheck="false" autocomplete="off">Your code is 481&nbsp;902</textarea>
+                        <small>Edit this text</small>
+                    </div>
+                </div>
+                <div class="cipher">
+                    <p class="where">What the relay sees</p>
+                    <div class="track" aria-hidden="true"><i id="track"></i></div>
+                    <output id="cipher" for="sms" aria-live="off">9f 3a c1 07 5e d2 48 b6 1c 80 e4 2b 77 0d f9 63 a5 1e 92 cc 38 d4 6f 0b</output>
+                    <p class="note" id="cipher-note">AES-256-GCM</p>
+                </div>
+                <div class="handset">
+                    <p class="where">Phone you carry</p>
+                    <div class="glass">
+                        <span class="from">Message from SIM 1</span>
+                        <p id="plain">Your code is 481&nbsp;902</p>
+                        <small>Decrypted on this phone</small>
+                    </div>
+                </div>
+            </div>
+            <dl class="facts wide after-wire">
+                <div><dt>The key is in the QR code</dt><dd>256 bits, made on the phone at home, and never sent anywhere.</dd></div>
+                <div><dt>A new start for every message</dt><dd>A fresh 12-byte random value each time, so the same text never looks the same twice.</dd></div>
+                <div><dt>You have to agree</dt><dd>Scanning is not enough. The phone at home asks before it links.</dd></div>
+                <div><dt>No account, no database</dt><dd>No login and no cloud storage. Your history stays on the two phones; reset the pairing and it is gone.</dd></div>
+                <div><dt>It finds a way out</dt><dd>TLS on port 8883, then WSS on 8884, WS on 8000 and TCP on 1883, for company Wi-Fi and strict carriers.</dd></div>
+                <div><dt>It keeps running</dt><dd>It starts again after a restart, a lost connection or Android’s battery saver.</dd></div>
+            </dl>
+        </section>
+
+        <!-- The app itself -->
+        <section class="part steel film" id="app">
+            <div class="head">
+                <h2>All of it, on the phone you carry.</h2>
+                <div><p>Or in a browser on your computer.</p><div class="push"><button type="button" aria-label="Earlier screens"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l-6 6 6 6"/></svg></button><button type="button" aria-label="More screens"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
+            </div>
+            <div class="reel" tabindex="0" role="group" aria-label="Screens of QR SMS Forwarder">
+                <figure>
+                    <img data-tr src="../assets/images/qr-sms-forwarder/screens/pairing.webp" width="820" height="1700" loading="lazy" draggable="false" alt="Pairing screen with a QR code to scan">
+                    <figcaption><b>Scan once</b> One code pairs the two phones.</figcaption>
+                </figure>
+                <figure>
+                    <img data-tr src="../assets/images/qr-sms-forwarder/screens/sms.webp" width="820" height="1700" loading="lazy" draggable="false" alt="A bank code arriving as a text, with a choice of SIM 1 or SIM 2 for the reply">
+                    <figcaption><b>Reply from either SIM</b> Codes come with a copy button.</figcaption>
+                </figure>
+                <figure class="pc">
+                    <img data-tr src="../assets/images/qr-sms-forwarder/screens/pc.webp" width="1200" height="862" loading="lazy" draggable="false" alt="The local web portal open in a browser, showing a text conversation">
+                    <figcaption><b>Answer from your computer</b> Open the phone’s address in any browser on the same Wi-Fi. No internet needed.</figcaption>
+                </figure>
+                <figure>
+                    <img data-tr src="../assets/images/qr-sms-forwarder/screens/chat.webp" width="820" height="1700" loading="lazy" draggable="false" alt="A WhatsApp conversation answered from the other phone">
+                    <figcaption><b>Answer app messages</b> WhatsApp, Telegram and others, from a distance.</figcaption>
+                </figure>
+                <figure>
+                    <img data-tr src="../assets/images/qr-sms-forwarder/screens/apps.webp" width="820" height="1700" loading="lazy" draggable="false" alt="List of synced apps with a switch for each">
+                    <figcaption><b>Choose the apps</b> What you switch off stays private.</figcaption>
+                </figure>
+                <figure>
+                    <img data-tr src="../assets/images/qr-sms-forwarder/screens/calls.webp" width="820" height="1700" loading="lazy" draggable="false" alt="Incoming call alert above the call history">
+                    <figcaption><b>Catch the call</b> Silence it or reject it.</figcaption>
+                </figure>
+                <figure>
+                    <img data-tr src="../assets/images/qr-sms-forwarder/screens/bridge.webp" width="820" height="1700" loading="lazy" draggable="false" alt="Connection screen listing cloud relay, local Wi-Fi and Bluetooth">
+                    <figcaption><b>Cloud, Wi-Fi or Bluetooth</b> It uses what is there.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Everything it does -->
+        <section class="part paper" id="features">
+            <div class="head">
+                <h2>Everything it does.</h2>
+                <div><p>From the first text to the last per cent of battery.</p></div>
+            </div>
+            <dl class="facts wide">
+                <div><dt>Texts, old and new</dt><dd>New texts arrive at once, and the conversations already there come along, with the names from your contacts.</dd></div>
+                <div><dt>Real replies</dt><dd>Your answer goes out as a normal text from the SIM at home. A switch there makes the link read-only.</dd></div>
+                <div><dt>Two SIMs, two labels</dt><dd>Name each line and choose which one sends.</dd></div>
+                <div><dt>App messages</dt><dd>Any installed app, with its icon, switched on or off one by one.</dd></div>
+                <div><dt>A chat, not a list</dt><dd>Read by app or by person, with search, mute and sorting.</dd></div>
+                <div><dt>Answer in the app</dt><dd>Replies go back through Android’s own reply button on the notification.</dd></div>
+                <div><dt>Calls</dt><dd>Who is calling, who called and when, with a shared call list.</dd></div>
+                <div><dt>Ring here too</dt><dd>Let your phone ring along, then silence or reject. The voice itself is not carried over.</dd></div>
+                <div><dt>Battery warning</dt><dd>You hear about it before the phone at home runs empty, at the level you set.</dd></div>
+                <div><dt>Lost connection</dt><dd>A notice when either phone drops off, gone again when it is back.</dd></div>
+                <div><dt>Your own look</dt><dd>19 backgrounds or your own photos, with blur and dimming.</dd></div>
+                <div><dt>30 languages</dt><dd>Right to left included, and many messages can be handled at once.</dd></div>
+            </dl>
+        </section>
+
+        <!-- Permissions -->
+        <section class="part steel" id="permissions">
+            <div class="head">
+                <h2>It asks only for what you use.</h2>
+                <div><p>Three permissions keep the link alive. The rest belong to a feature, and you grant them when you switch it on.</p></div>
+            </div>
+            <div class="twin">
+                <div>
+                    <h3>Needed</h3>
+            <dl class="facts">
+                <div><dt>Battery exemption</dt><dd>Keeps the link running while Android sleeps.</dd></div>
+                <div><dt>Notification access</dt><dd>Reads incoming app messages on the phone at home, and answers them.</dd></div>
+                <div><dt>Notifications</dt><dd>Shows messages, calls and warnings on the phone you carry.</dd></div>
+            </dl>
+                </div>
+                <div>
+                    <h3>Only if you use it</h3>
+            <dl class="facts">
+                <div><dt>Texts</dt><dd>For forwarding, history and replies.</dd></div>
+                <div><dt>Phone, call list and SIM</dt><dd>For call alerts, rejecting calls and choosing a SIM.</dd></div>
+                <div><dt>Contacts and camera</dt><dd>For names instead of numbers, and to scan the code.</dd></div>
+            </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="part paper last" id="soon">
+            <h2>In final testing now.</h2>
+            <div>
+                <p>QR SMS Forwarder is on its way to Google Play. If you would like to test it early, or have a question, write to us.</p>
+                <p class="go">
+                    <a class="btn dark" href="mailto:msultan@galahat.com?subject=QR%20SMS%20Forwarder%20Inquiry">Write to us</a>
+                    <a class="more" href="../index.html#my-alarm">See My Alarm</a>
+                    <span class="pair">
+                        <a class="more" href="privacy-policy.html">Privacy Policy</a>
+                        <a class="more" href="terms-of-service.html">Terms of Use</a>
+                    </span>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot" id="contact">
+        <p>Questions, bugs or a project in mind?</p>
+        <a class="mail" href="mailto:msultan@galahat.com">msultan@galahat.com</a>
+        <div class="links">
+            <div><b>TLI Steel Inspector</b>
+                <a href="../tli-steel-inspector/index.html">Overview</a>
+                <a href="../tli-steel-inspector/index.html#cutting">Cutting plan</a>
+                <a href="../tli-steel-inspector/index.html#modules">All features</a></div>
+            <div><b>QR SMS Forwarder</b>
+                <a href="../qr-sms-forwarder/index.html">Overview</a>
+                <a href="../qr-sms-forwarder/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                <a href="../qr-sms-forwarder/terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Use</a></div>
+            <div><b>My Alarm</b>
+                <a href="../my-alarm/index.html">Overview</a>
+                <a href="../my-alarm/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                <a href="../my-alarm/terms-of-service.html" target="_blank" rel="noopener noreferrer">Terms of Use</a></div>
+            <div><b>Galahat Dev</b>
+                <a href="https://play.google.com/store/apps/developer?id=Galahat+Dev" target="_blank" rel="noopener noreferrer">Google Play</a>
+                <a href="../cv/index.html" target="_blank" rel="noopener noreferrer">CV</a></div>
+        </div>
+        <small>&copy; 2026 Galahat Dev. All rights reserved.</small>
+    </footer>
+
+    <script src="../assets/js/site-tr.js"></script>
+    <script src="../assets/js/lang.js"></script>
+    <script src="../assets/js/bridge.js"></script>
+    <script src="../assets/js/top.js"></script>
+    <script src="../assets/js/site.js"></script>
+    <script src="../assets/js/reel.js"></script>
+</body>
+</html>
