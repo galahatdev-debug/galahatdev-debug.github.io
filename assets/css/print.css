@@ -1,0 +1,47 @@
+/* On paper: flat pictures in place of the moving ones, every list open, no block cut in two. Loaded with media="print" only. */
+@page { margin: 13mm 11mm; }
+:root { --edge: 0px !important; --gut: 0px !important; }
+*, ::before, ::after { animation: none !important; transition: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+html, body { background: #fff !important; }
+.skip, .toc, .langs, .push, .unfold, .top nav { display: none !important; }
+.top, .top.dark { position: static !important; padding: 0 0 18px !important; color: var(--ink) !important; background: none !important; }
+
+/* sections: as tall as what is in them, on white */
+.hero, .hall, .alarm, section.link, .beside { display: block !important; min-height: 0 !important; background: none !important; }
+.part, .relay, .screens, .about, .alarm, section.link, .hall, .foot, .hero { padding: 30px 0 !important; background: none !important; overflow: visible !important; }
+.head, h2, h3 { break-after: avoid; }
+.win, figure, .facts > div, .mods li, .tasks li, .handset, .phone, .gadget, .c-stage, .days, .rig, .trio, .bridge, .foot, .seg, table { break-inside: avoid; }
+
+/* what only moves or only works on a screen */
+.sky, .sun, .hill, .stars, .days, .c-foot, .foot .links, .pick, .hint { display: none !important; }
+
+/* dark parts turn to ink on white */
+.alarm, .alarm *, .foot, .foot * { color: var(--ink) !important; }
+.phone, .phone * { color: #fff !important; }
+.btn, .btn.light { background: none !important; border: 1px solid var(--ink) !important; color: var(--ink) !important; }
+
+#bend-stage { object-fit: contain; height: 300px !important; background: none !important; } .b-run, .o-see .seg { display: none !important; } .mail-copy { display: none; } .floor, .nest .board { break-inside: avoid; } .offer-page { break-inside: avoid; box-shadow: 0 0 0 1px #c3cad4 !important; }
+.inside { display: block !important; padding: 30px 0 !important; background: none !important; } .inside li > div { grid-template-rows: 1fr !important; visibility: visible !important; } .in-win { width: 100% !important; margin-top: 24px; break-inside: avoid; }
+/* the last lines */
+.foot small { display: block; margin-top: 12px; font-size: 13px; }
+
+/* pictures: whole, and small enough to share a page with their words */
+.phone { height: 420px !important; position: static !important; margin: 20px 0 0 !important; }
+.win a { width: 100% !important; aspect-ratio: auto !important; box-shadow: 0 0 0 1px #c3cad4 !important; }
+.win img { width: 100% !important; max-width: 100% !important; height: auto !important; max-height: none !important; margin: 0 !important; object-fit: contain !important; transform: none !important; }
+.win.plain a { width: 60% !important; }
+.desk-box { position: static !important; }
+.trio, .rig { display: grid !important; grid: auto / repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; max-width: none !important; }
+.rig { grid-template-columns: 1fr 3fr 1fr !important; } .rig .pc { order: 0 !important; grid-column: auto !important; }
+.trio { overflow: visible !important; width: auto !important; margin: 0 !important; } .trio figure { translate: none !important; width: auto !important; }
+.reel { display: flex !important; flex-wrap: wrap; gap: 20px 18px !important; padding: 0 !important; overflow: visible !important; }
+.reel img, .reel .pc img { height: 250px !important; filter: none; } .trio img, .rig img { width: 100% !important; height: auto !important; filter: none !important; }
+
+/* the mark and the hall: their flat pictures */
+.emblem canvas, .view canvas { display: none !important; }
+.emblem, .view { position: static !important; }
+.emblem .frame, .view .frame { position: static !important; width: auto !important; height: auto !important; }
+.emblem .frame img, .view .frame img { display: block !important; opacity: 1 !important; visibility: visible !important; transition: none !important; position: static !important; margin: 0; filter: none; }
+.emblem .frame img { width: 200px !important; height: auto !important; }
+.view .frame .pale { display: none !important; } .view .frame img { width: 100% !important; height: auto !important; margin-top: 24px; }
+.lead { width: auto !important; max-width: none !important; padding: 26px 0 !important; }
